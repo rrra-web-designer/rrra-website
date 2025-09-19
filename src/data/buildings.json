@@ -1,0 +1,124 @@
+{
+  "buildings": [
+    {
+      "id": "LE",
+      "label": "LE",
+      "name": "Leeds",
+      "fullName": "Leeds House",
+      "pos": [-4.00, 0.00, 1.92],
+      "color": "#3B82F6",
+      "isOffice": false
+    },
+    {
+      "id": "RU",
+      "label": "RU",
+      "name": "Russell",
+      "fullName": "Russell House",
+      "pos": [-3.80, 0.00, 0.36],
+      "color": "#3B82F6",
+      "isOffice": false
+    },
+    {
+      "id": "GR",
+      "label": "GR",
+      "name": "Glengarry",
+      "fullName": "Glengarry House",
+      "pos": [-3.70, 0.00, -0.72],
+      "color": "#60A5FA",
+      "isOffice": false
+    },
+    {
+      "id": "SP",
+      "label": "SP",
+      "name": "Prescott",
+      "fullName": "Prescott House",
+      "pos": [-2.20, 0.00, 0.42],
+      "color": "#3B82F6",
+      "isOffice": false
+    },
+    {
+      "id": "FR",
+      "label": "FR",
+      "name": "Frontenac",
+      "fullName": "Frontenac House",
+      "pos": [-0.80, 0.00, -1.32],
+      "color": "#22C55E",
+      "isOffice": false
+    },
+    {
+      "id": "LH",
+      "label": "LH",
+      "name": "Lanark",
+      "fullName": "Lanark House",
+      "pos": [-0.40, 0.00, -1.80],
+      "color": "#84CC16",
+      "isOffice": false
+    },
+    {
+      "id": "SD",
+      "label": "SD",
+      "name": "Stormont/Dundas",
+      "fullName": "Stormont & Dundas House",
+      "pos": [2.60, 0.00, 1.80],
+      "color": "#84CC16",
+      "isOffice": false
+    },
+    {
+      "id": "GH",
+      "label": "GH",
+      "name": "Grenville",
+      "fullName": "Grenville House",
+      "pos": [3.60, 0.00, -0.84],
+      "color": "#3B82F6",
+      "isOffice": false
+    },
+    {
+      "id": "LX",
+      "label": "LX",
+      "name": "Lennox",
+      "fullName": "Lennox & Addington House",
+      "pos": [3.60, 0.00, -1.32],
+      "color": "#3B82F6",
+      "isOffice": false
+    },
+    {
+      "id": "RH",
+      "label": "RH",
+      "name": "Renfrew",
+      "fullName": "Renfrew House",
+      "pos": [3.60, 0.00, -1.68],
+      "color": "#3B82F6",
+      "isOffice": false
+    },
+    {
+      "id": "PH",
+      "label": "PH",
+      "name": "Pembroke",
+      "fullName": "Pembroke House",
+      "pos": [3.60, 0.00, -2.28],
+      "color": "#3B82F6",
+      "isOffice": false
+    },
+    {
+      "id": "TC",
+      "label": "RRRA Office",
+      "name": "Teraanga Commons",
+      "fullName": "Teraanga Commons (RRRA Office)",
+      "pos": [2.80, 0.00, 0.12],
+      "color": "#FF0000",
+      "pulse": true,
+      "isOffice": true
+    }
+  ],
+  "pathToOffice": {
+    "enabled": true,
+    "from": "LE",
+    "to": "TC",
+    "polyline": [
+      [-4.00, 0.00, 1.92],
+      [-0.50, 0.00, 1.00],
+      [1.00, 0.00, 0.50],
+      [2.80, 0.00, 0.12]
+    ]
+  }
+}
