@@ -476,16 +476,16 @@ export function CampusMap3D() {
             <PathwayLine
               fromBuilding={leBuilding}
               toBuilding={tcBuilding}
-              isVisible={showPathway}
-              shouldReduceMotion={shouldReduceMotion}
+              isVisible={showPathway || false}
+              shouldReduceMotion={shouldReduceMotion || false}
             />
             
             {/* Building markers */}
             {buildingsData.map((building) => {
               const isVisible = (building.isOffice ? showOffice : showResidences) && 
                              filteredBuildings.includes(building)
-              const isHighlighted = searchTerm && filteredBuildings.includes(building) && 
-                                  filteredBuildings.length < buildingsData.length
+              const isHighlighted = !!(searchTerm && filteredBuildings.includes(building) && 
+                                  filteredBuildings.length < buildingsData.length)
               
               return (
                 <HoverCard key={building.id} openDelay={200} closeDelay={100}>
@@ -498,7 +498,7 @@ export function CampusMap3D() {
                         isHighlighted={isHighlighted}
                         onHover={setHoveredBuilding}
                         onClick={handleBuildingClick}
-                        shouldReduceMotion={shouldReduceMotion}
+                        shouldReduceMotion={shouldReduceMotion || false}
                       />
                     </g>
                   </HoverCardTrigger>
