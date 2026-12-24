@@ -1,6 +1,12 @@
 "use client"
 
-import { Phone, Headphones, Home, HeartPulse } from "lucide-react"
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "./ui/sheet"
+import { Icon } from "@iconify/react/offline"
+import siren from "@iconify-icons/ph/siren"
+import headset from "@iconify-icons/ph/headset"
+import houseLine from "@iconify-icons/ph/house-line"
+import handHeart from "@iconify-icons/ph/hand-heart"
+import phone from "@iconify-icons/ph/phone"
 import { Card, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 
@@ -9,28 +15,28 @@ const emergencyCards = [
     label: "Emergency & Security",
     value: "(613) 520-4444",
     href: "tel:+16135204444",
-    icon: Phone,
+    icon: siren,
     description: "24/7 campus security and emergency response"
   },
   {
     label: "Residence Desk",
-    value: "(613) 520-2600", 
-    href: "tel:+16135202600",
-    icon: Headphones,
+    value: "(613) 520-5609",
+    href: "tel:+16135205609",
+    icon: headset,
     description: "Front desk support and general inquiries"
   },
   {
     label: "RRRA Office (Teraanga Commons)",
     value: "Visit office",
     href: "/about#office",
-    icon: Home,
+    icon: houseLine,
     description: "In-person support and administration"
   },
   {
     label: "Mental Health Support",
     value: "24/7 line",
-    href: "/support/mental-health",
-    icon: HeartPulse,
+    href: "https://wellness.carleton.ca/get-help-now/",
+    icon: handHeart,
     description: "Crisis support and mental health resources"
   }
 ]
@@ -43,12 +49,12 @@ export function EmergencyContacts() {
     >
       <div className="space-y-8">
         <div className="text-center space-y-4">
-          <div className="inline-flex items-center justify-center w-16 h-16 bg-primary/10 rounded-2xl mb-4">
-            <Phone className="h-8 w-8 text-primary" />
+          <div className="inline-flex items-center justify-center w-16 h-16 bg-muted rounded-md mb-4">
+            <Icon icon={phone} className="h-8 w-8 text-primary" aria-hidden="true" />
           </div>
           <h2 
             id="emergency-contacts-title"
-            className="text-3xl md:text-4xl font-bold text-foreground"
+            className="text-3xl md:text-4xl font-semibold tracking-tight text-foreground"
           >
             Emergency Contacts
           </h2>
@@ -58,18 +64,17 @@ export function EmergencyContacts() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {emergencyCards.map((card, index) => {
-            const IconComponent = card.icon
+          {emergencyCards.map((card) => {
             const isPhoneLink = card.href.startsWith("tel:")
             
             return (
               <Card 
                 key={card.label}
-                className="group relative overflow-hidden bg-card border-2 border-border hover:border-primary/30 transition-all duration-300 rounded-2xl shadow-md hover:shadow-lg"
+                className="relative overflow-hidden bg-card border border-border hover:border-primary transition-colors rounded-md shadow-none"
               >
                 <CardContent className="p-6 text-center space-y-4">
-                  <div className="w-12 h-12 mx-auto bg-primary/10 rounded-xl flex items-center justify-center group-hover:bg-primary/20 transition-colors duration-300">
-                    <IconComponent className="h-6 w-6 text-primary" />
+                  <div className="w-12 h-12 mx-auto bg-muted rounded-md flex items-center justify-center">
+                    <Icon icon={card.icon} className="h-6 w-6 text-foreground" aria-hidden="true" />
                   </div>
                   
                   <div className="space-y-3">
@@ -78,7 +83,7 @@ export function EmergencyContacts() {
                     </h3>
                     
                     <div className="space-y-2">
-                      <p className={`text-lg font-mono ${isPhoneLink ? "text-primary" : "text-card-foreground"} font-medium`}>
+                      <p className={`text-lg tabular-nums ${isPhoneLink ? "text-primary" : "text-card-foreground"} font-medium`}>
                         {card.value}
                       </p>
                       <p className="text-sm text-muted-foreground leading-relaxed">
@@ -89,14 +94,14 @@ export function EmergencyContacts() {
 
                   <Button
                     asChild
-                    className="w-full bg-primary hover:bg-primary/90 text-primary-foreground border-0 rounded-xl font-medium transition-all duration-300 min-h-[44px]"
+                    className="w-full bg-primary hover:bg-primary/90 text-primary-foreground border-0 rounded-md font-medium shadow-none min-h-[44px]"
                   >
                     <a 
                       href={card.href}
-                      aria-label={`${isPhoneLink ? "Call" : "Visit"} ${card.label} - ${card.description}`}
+                      aria-label={`${isPhoneLink ? "Call Now" : "Get Help"}: ${card.label}`}
                       className="flex items-center justify-center gap-2"
                     >
-                      <IconComponent className="h-4 w-4" />
+                      <Icon icon={card.icon} className="h-4 w-4" aria-hidden="true" />
                       {isPhoneLink ? "Call Now" : "Get Help"}
                     </a>
                   </Button>
@@ -108,33 +113,31 @@ export function EmergencyContacts() {
 
         {/* Support Drawer CTA */}
         <div className="text-center pt-8">
-          <div className="bg-primary/5 border-2 border-primary/20 rounded-2xl p-8 max-w-2xl mx-auto">
+          <div className="bg-muted border border-border rounded-md p-8 max-w-2xl mx-auto">
             <h3 className="text-xl font-semibold text-foreground mb-3">
               Need immediate assistance?
             </h3>
             <p className="text-muted-foreground mb-6">
               Access our comprehensive support resources and contact information
             </p>
+            <Sheet>
+            <SheetTrigger asChild>
             <Button
               size="lg"
-              className="bg-primary hover:bg-primary/90 text-primary-foreground border-0 rounded-xl font-medium transition-all duration-300 min-h-[48px] px-8"
+              className="bg-primary hover:bg-primary/90 text-primary-foreground border-0 rounded-md font-medium shadow-none min-h-[48px] px-8"
             >
-              <Phone className="h-5 w-5 mr-2" />
+              <Icon icon={phone} className="h-5 w-5 mr-2" aria-hidden="true" />
               Open Support Drawer
             </Button>
+            </SheetTrigger>
+            <SheetContent className="p-6" aria-describedby={undefined}>
+              <SheetTitle>Emergency contacts</SheetTitle>
+              {emergencyCards.map(card => <a className="py-3 underline" href={card.href} key={card.label}>{card.label} · {card.value}</a>)}
+            </SheetContent>
+            </Sheet>
           </div>
         </div>
 
-        {/* Help icon for larger screens */}
-        <div className="hidden md:block fixed bottom-8 right-8 z-50">
-          <Button
-            size="icon"
-            className="w-14 h-14 bg-primary hover:bg-primary/90 text-primary-foreground rounded-full shadow-lg hover:shadow-xl transition-all duration-300"
-            aria-label="Quick access to emergency contacts"
-          >
-            <Phone className="h-6 w-6" />
-          </Button>
-        </div>
       </div>
     </section>
   )

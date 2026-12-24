@@ -1,7 +1,17 @@
 "use client"
 
+import { useReducedMotion } from "@/lib/use-reduced-motion"
+
+import { officeHours } from "@/lib/hours"
 import { motion } from "framer-motion"
-import { Briefcase, Building2, Train, MapPin, Mail, Clock, ExternalLink } from "lucide-react"
+import { Icon } from "@iconify/react/offline"
+import briefcase from "@iconify-icons/ph/briefcase"
+import buildings from "@iconify-icons/ph/buildings"
+import train from "@iconify-icons/ph/train"
+import mapPin from "@iconify-icons/ph/map-pin"
+import envelopeSimple from "@iconify-icons/ph/envelope-simple"
+import clock from "@iconify-icons/ph/clock"
+import arrowRight from "@iconify-icons/ph/arrow-right"
 import { Card, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 
@@ -12,12 +22,12 @@ const essentialCards = [
     subtitle: "No current RRRA postings",
     body: "We're not hiring right now—check back soon.",
     primary: true,
-    icon: Briefcase,
+    icon: briefcase,
     span: "md:col-span-6",
     cta: { 
       label: "Get alerts", 
-      href: "/resources/jobs#alerts",
-      ariaLabel: "Get job alerts from RRRA"
+      href: "mailto:info@rrra.ca?subject=Job%20alerts",
+      ariaLabel: "Get alerts for RRRA jobs"
     }
   },
   {
@@ -25,7 +35,7 @@ const essentialCards = [
     title: "On Campus Job Board",
     subtitle: "Find roles across campus",
     body: "Browse positions through the university job portal.",
-    icon: Building2,
+    icon: buildings,
     span: "md:col-span-6"
     // Removed CTA button
   },
@@ -34,54 +44,47 @@ const essentialCards = [
     title: "Visit Home — Via Rail",
     subtitle: "Book your trip home",
     body: "Fast links to tickets and schedules.",
-    icon: Train,
+    icon: train,
     span: "md:col-span-4"
     // Removed CTA button
   },
   {
     id: "visit-us",
     title: "Visit Us",
-    subtitle: "232 Residence Commons, 1233 Colonel By Dr, K1S 5B7, BOX 1",
+    subtitle: "Teraanga Commons, 1125 Colonel By Drive, K1S 5B6",
     body: "Note: offices may be closed—check for updates.",
-    icon: MapPin,
+    icon: mapPin,
     span: "md:col-span-4",
     cta: { 
       label: "Directions", 
       href: "/about#office",
-      ariaLabel: "Get directions to RRRA office"
+      ariaLabel: "Directions to the RRRA office"
     }
   },
   {
     id: "contact",
     title: "Contact Us",
     subtitle: "Email to schedule an appointment",
-    icon: Mail,
+    icon: envelopeSimple,
     span: "md:col-span-4",
     cta: { 
       label: "Email info@rrra.ca", 
       href: "mailto:info@rrra.ca",
-      ariaLabel: "Email RRRA at info@rrra.ca"
+      ariaLabel: "Email info@rrra.ca"
     }
   },
   {
     id: "hours",
     title: "Office Hours",
-    subtitle: "Mon–Fri · 9am–5pm",
-    icon: Clock,
+    subtitle: officeHours,
+    icon: clock,
     span: "md:col-span-12"
     // Removed CTA button
   }
 ]
 
-function hasReducedMotion() {
-  if (typeof window !== "undefined") {
-    return window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  }
-  return false
-}
-
 export function EssentialResources() {
-  const shouldAnimate = !hasReducedMotion()
+  const shouldAnimate = !useReducedMotion()
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -101,7 +104,7 @@ export function EssentialResources() {
       y: 0,
       transition: {
         duration: shouldAnimate ? 0.45 : 0,
-        ease: "easeOut"
+        ease: "easeOut" as const
       }
     }
   }
@@ -113,7 +116,7 @@ export function EssentialResources() {
       role="region"
       aria-label="Student essentials"
     >
-      <div className="relative isolate rounded-3xl border bg-card text-card-foreground shadow-sm ring-1 ring-border overflow-hidden">
+      <div className="relative isolate rounded-lg border bg-card text-card-foreground overflow-hidden">
         <div className="px-6 md:px-10 py-10 md:py-14">
           <motion.div
             variants={containerVariants}
@@ -124,11 +127,11 @@ export function EssentialResources() {
           >
             {/* Header */}
             <motion.div variants={itemVariants} className="space-y-3">
-              <div className="inline-flex items-center rounded-full bg-primary text-primary-foreground px-3 py-1 text-xs font-semibold tracking-wide">
+              <div className="inline-flex items-center rounded-sm bg-muted text-foreground px-3 py-1 text-xs font-semibold">
                 Student Essentials
               </div>
               
-              <h2 className="text-2xl md:text-3xl font-bold tracking-tight">
+              <h2 className="text-2xl md:text-3xl font-semibold tracking-tight">
                 What you need, right now
               </h2>
               
@@ -142,8 +145,7 @@ export function EssentialResources() {
               variants={containerVariants}
               className="grid gap-6 md:gap-8 md:grid-cols-12 items-stretch"
             >
-              {essentialCards.map((card, index) => {
-                const IconComponent = card.icon
+              {essentialCards.map((card) => {
                 const isPrimary = card.primary
                 
                 return (
@@ -157,35 +159,29 @@ export function EssentialResources() {
                     className={card.span}
                   >
                     <Card className={`
-                      group relative overflow-hidden rounded-2xl border ring-1 transition-all duration-300 h-full
+                      relative overflow-hidden rounded-md border shadow-none transition-colors h-full
                       ${isPrimary 
-                        ? 'bg-primary text-primary-foreground ring-transparent hover:shadow-lg' 
-                        : 'bg-card text-card-foreground ring-border hover:shadow-md'
+                        ? 'bg-muted text-foreground'
+                        : 'bg-card text-card-foreground'
                       }
                       focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary
                     `}>
                       <CardContent className="p-5 md:p-6 flex flex-col h-full">
                         <div className="flex items-start gap-4 flex-1">
-                          <div className={`
-                            shrink-0 inline-flex h-10 w-10 items-center justify-center rounded-xl
-                            ${isPrimary 
-                              ? 'bg-primary-foreground/10 text-primary-foreground' 
-                              : 'bg-primary/10 text-primary'
-                            }
-                          `}>
-                            <IconComponent className="h-5 w-5" />
+                          <div className="shrink-0 inline-flex h-10 w-10 items-center justify-center rounded-md bg-background border border-border text-foreground">
+                            <Icon icon={card.icon} className="h-5 w-5" aria-hidden="true" />
                           </div>
                           
                           <div className="flex-1 min-w-0">
                             <h3 className="text-lg font-semibold tracking-tight">
                               {card.title}
                             </h3>
-                            <p className={`text-sm mt-1 ${isPrimary ? 'opacity-80' : 'opacity-80'}`}>
+                            <p className="text-sm mt-1 text-foreground">
                               {card.subtitle}
                             </p>
                             
                             {card.body && (
-                              <p className={`text-sm mt-2 ${isPrimary ? 'opacity-75' : 'opacity-75'}`}>
+                              <p className="text-sm mt-2 text-muted-foreground">
                                 {card.body}
                               </p>
                             )}
@@ -196,8 +192,8 @@ export function EssentialResources() {
                           <div className="mt-4">
                             <Button
                               asChild
-                              variant={isPrimary ? "secondary" : "outline"}
-                              className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-all min-h-[44px]"
+                              variant={isPrimary ? "default" : "outline"}
+                              className="inline-flex items-center gap-2 rounded-md px-4 py-2 text-sm font-medium shadow-none min-h-[44px]"
                             >
                               <a 
                                 href={card.cta.href}
@@ -205,7 +201,7 @@ export function EssentialResources() {
                                 className="flex items-center gap-2"
                               >
                                 {card.cta.label}
-                                <ExternalLink className="h-3 w-3" />
+                                <Icon icon={arrowRight} className="h-3 w-3" aria-hidden="true" />
                               </a>
                             </Button>
                           </div>

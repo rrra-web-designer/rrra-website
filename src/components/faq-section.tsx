@@ -1,5 +1,7 @@
 "use client"
 
+import { useReducedMotion } from "@/lib/use-reduced-motion"
+
 import { motion } from "framer-motion"
 import {
   Accordion,
@@ -11,23 +13,23 @@ import {
 const faqItems = [
   {
     question: "How do I contact support after hours?",
-    answer: "For after-hours support, you can use our Emergency & Security line at (613) 520-4444, which is available 24/7. For non-emergency issues, you can also submit a concern through our online form and we'll respond first thing the next business day."
+    answer: "For a campus emergency, call Campus Safety at (613) 520-4444. For other residence questions, contact the Residence Desk at (613) 520-5609."
   },
   {
     question: "Where can I find forms?",
-    answer: "All forms are available in our Resource Library section above, or you can find them in the Forms section in the footer of our website. Common forms include maintenance requests, guest registration, and room change applications."
+    answer: "Check the residence policies in the Resource Library. Contact the Residence Desk for help finding a specific form."
   },
   {
     question: "What should I do if I'm locked out of my room?",
-    answer: "Contact Campus Security immediately at (613) 520-4444. They can assist you with lockouts 24/7. There may be a fee for lockout services after multiple occurrences, so please keep your key card with you at all times."
+    answer: "Contact the Residence Desk at (613) 520-5609 for lockout assistance."
   },
   {
     question: "How do I report a maintenance issue?",
-    answer: "You can report maintenance issues through our online portal in the Resource Library, by calling the Residence Desk at (613) 520-2600 during business hours, or by visiting the RRRA office in Teraanga Commons."
+    answer: "Contact the Residence Desk at (613) 520-5609 for help submitting a maintenance request."
   },
   {
     question: "Can I have guests stay overnight?",
-    answer: "Yes, but all overnight guests must be registered and follow our guest policy. Please review the Guest Policy document in our Resource Library and ensure your guest is registered at the front desk before their stay."
+    answer: "Check the current guest policy under Residence Standards in the Resource Library before arranging a visit."
   },
   {
     question: "What mental health resources are available?",
@@ -35,15 +37,8 @@ const faqItems = [
   }
 ]
 
-function hasReducedMotion() {
-  if (typeof window !== "undefined") {
-    return window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  }
-  return false
-}
-
 export function FAQSection() {
-  const shouldAnimate = !hasReducedMotion()
+  const shouldAnimate = !useReducedMotion()
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -63,7 +58,7 @@ export function FAQSection() {
       y: 0,
       transition: {
         duration: shouldAnimate ? 0.5 : 0,
-        ease: "easeOut"
+        ease: "easeOut" as const
       }
     }
   }
@@ -84,7 +79,7 @@ export function FAQSection() {
           <motion.h2 
             id="faq-title"
             variants={itemVariants}
-            className="text-3xl md:text-4xl font-bold text-foreground"
+            className="text-3xl md:text-4xl font-semibold tracking-tight text-foreground"
           >
             Frequently Asked Questions
           </motion.h2>
@@ -109,7 +104,7 @@ export function FAQSection() {
               <AccordionItem
                 key={index}
                 value={`item-${index}`}
-                className="border-2 border-muted/30 rounded-2xl px-6 hover:border-primary/30 transition-colors duration-300"
+                className="border border-border last:border-b rounded-md px-6 hover:border-primary transition-colors"
               >
                 <AccordionTrigger 
                   className="text-left hover:no-underline py-6 text-foreground font-medium hover:text-primary transition-colors duration-300"
@@ -132,23 +127,23 @@ export function FAQSection() {
           variants={itemVariants}
           className="text-center pt-8"
         >
-          <div className="bg-muted/20 rounded-2xl p-8 max-w-2xl mx-auto">
+          <div className="bg-muted rounded-md p-8 max-w-2xl mx-auto">
             <h3 className="text-xl font-semibold text-foreground mb-3">
               Still have questions?
             </h3>
             <p className="text-muted-foreground mb-6">
-              Can't find the answer you're looking for? Our support team is here to help.
+              Can’t find the answer you’re looking for? Our support team is here to help.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a
-                href="/support/contact"
-                className="inline-flex items-center justify-center px-6 py-3 bg-primary text-primary-foreground rounded-xl font-medium hover:bg-primary/90 transition-colors duration-300 focus:outline-2 focus:outline-offset-2 focus:outline-primary"
+                href="mailto:info@rrra.ca"
+                className="inline-flex items-center justify-center px-6 py-3 bg-primary text-primary-foreground rounded-md font-medium hover:bg-primary/90 transition-colors focus:outline-2 focus:outline-offset-2 focus:outline-primary"
               >
                 Contact Support
               </a>
               <a
                 href="tel:+16135204444"
-                className="inline-flex items-center justify-center px-6 py-3 border-2 border-primary text-primary rounded-xl font-medium hover:bg-primary/10 transition-colors duration-300 focus:outline-2 focus:outline-offset-2 focus:outline-primary"
+                className="inline-flex items-center justify-center px-6 py-3 border-2 border-primary text-primary rounded-md font-medium hover:bg-primary/10 transition-colors focus:outline-2 focus:outline-offset-2 focus:outline-primary"
               >
                 Call Emergency Line
               </a>

@@ -1,139 +1,169 @@
-"use client"
+import Image from "next/image"
+import Link from "next/link"
+import { ArrowRight } from "lucide-react"
+import instagramIcon from "@iconify-icons/ph/instagram-logo"
+import newsletterIcon from "@iconify-icons/ph/newspaper-clipping"
+import volunteeringIcon from "@iconify-icons/ph/hand-heart"
 
-import { useEffect, useState } from "react"
-import { LogoIntro } from "@/components/logo-intro"
-import { Header } from "@/components/header"
-import { PhotoSliderBackground } from "@/components/photo-slider-background"
-import { CampusMap3D } from "@/components/CampusMap3D"
-import { InteractiveCTACards } from "@/components/interactive-cta-cards"
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
-import { ArrowRight, House, Users, Heart } from "lucide-react"
-import { useAppContext } from "@/context/app-context"
-import { AnimatedSection, AnimatedCard } from "@/components/apple-page-transition"
+import { OfficeStatus } from "@/components/office-status"
+import { QuickAccessGrid } from "@/components/quick-access-grid"
+import { HouseSlider } from "@/components/house-slider"
+import { ComingUp } from "@/components/event-card"
+import { MediaFrame } from "@/components/media-frame"
+import { PhosphorIcon } from "@/components/phosphor-icon"
+import { news } from "@/data/news"
+import { volunteer, instagram } from "@/data/rrra"
+import { eventImage } from "@/data/assets"
+import { media } from "@/lib/media"
+import styles from "./home.module.css"
 
-// Hero images for background
-const heroImages = [
-  "/IMG_4471-scaled-1920w.webp"
-]
+export const revalidate = 3600
+
+function Hero() {
+  const main = media("hero-main")
+  const side = media("hero-side-1")
+  return (
+    <section className={styles.hero}>
+      <div className={`wrap ${styles.welcome}`}>
+        <div className={styles.intro}>
+          <OfficeStatus />
+          <h1>
+            Welcome to the
+            <br />
+            <span>neighbourhood</span>
+          </h1>
+          <p>
+            We’re RRRA, your residence association at Carleton University. Run by residents, for residents.
+          </p>
+          <Link className={styles.cta} href="/about">
+            About RRRA <ArrowRight size={19} />
+          </Link>
+        </div>
+        <div className={styles.collage}>
+          <Link className={styles.snapshot} href="/programming" aria-label="Explore residence events">
+            <Image
+              src={main ?? eventImage(10)}
+              alt={main ? "Life in residence" : "Two students laughing on a walk together"}
+              fill
+              priority
+              sizes="(max-width: 700px) 85vw, 45vw"
+            />
+          </Link>
+          <Link
+            className={styles.concert}
+            href="/programming?category=Social"
+            aria-label="Explore social events"
+          >
+            <Image
+              src={side ?? eventImage(1)}
+              alt={side ? "Residence social" : "A crowd underneath bright stage lights"}
+              fill
+              sizes="(max-width: 700px) 38vw, 18vw"
+            />
+          </Link>
+          <div className={styles.sticker} aria-hidden="true">
+            <i />
+            <b />
+          </div>
+          <MediaFrame slot="hero-side-2" alt="" className={styles.backPaper} />
+          <span className={styles.shine} aria-hidden>
+            <i />
+          </span>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+const roles = [
+  {
+    name: "Programming Assistant",
+    href: "mailto:info@rrra.ca?subject=Programming%20Assistant%20opportunities",
+  },
+  {
+    name: "Media Assistant",
+    href: "mailto:info@rrra.ca?subject=Media%20Assistant%20opportunities",
+  },
+  { name: "2026/27 volunteer team", href: volunteer },
+] as const
 
 export default function Home() {
-  const { shouldShowIntro, setShouldShowIntro } = useAppContext()
-  const [isContentReady, setIsContentReady] = useState(false)
-
-  useEffect(() => {
-    if (!shouldShowIntro) {
-      // Small delay to ensure smooth transition
-      const timer = setTimeout(() => setIsContentReady(true), 100)
-      return () => clearTimeout(timer)
-    }
-  }, [shouldShowIntro])
-
-  function handleIntroComplete() {
-    setShouldShowIntro(false)
-  }
-
-  if (shouldShowIntro) {
-    return <LogoIntro onIntroComplete={handleIntroComplete} />
-  }
+  const socialSlots = [1, 2, 3, 4].map((n) => `instagram-${n}`).filter((slot) => media(slot))
+  const newsletterCover = media("news-cover-2026")
 
   return (
-    <div className={`bg-background home-loading ${isContentReady ? 'ready' : ''}`}>
-      <Header />
-      
-      {/* Hero Section with Background */}
-      <AnimatedSection delay={0}>
-        <section className="relative container mx-auto px-4 py-16 md:py-24 overflow-hidden">
-          {/* Background - show image slider */}
-          <PhotoSliderBackground 
-            images={heroImages}
-            autoSlideInterval={6000}
-            className="rounded-3xl"
-          />
-          
-          {/* Hero Content with white text for visibility over photo */}
-          <div className="relative z-10 text-center space-y-8 max-w-4xl mx-auto">
-            <Badge variant="outline" className="mb-4 bg-white/10 text-white border-white/30 backdrop-blur-sm">
-              Welcome to RRRA
-            </Badge>
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white drop-shadow-2xl">
-              Your Home
-              <span className="block text-white drop-shadow-2xl">Away From</span>
-              <span className="block drop-shadow-2xl">Home</span>
-            </h1>
-            
-            <p className="text-xl md:text-2xl text-white/90 max-w-3xl mx-auto leading-relaxed drop-shadow-lg">
-              Building community, fostering connections, and enhancing your residence experience. 
-              Welcome to the Rideau River Residence Association.
-            </p>
-            
-            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-8">
-              <Button size="lg" className="text-lg px-8 py-6 bg-white/90 text-black hover:bg-white">
-                Join Our Community
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Button>
-              <Button variant="outline" size="lg" className="text-lg px-8 py-6 border-white text-white hover:bg-white hover:text-black backdrop-blur-sm bg-white/10">
-                Explore Residences
-              </Button>
+    <div className={styles.home}>
+      <Hero />
+      <QuickAccessGrid />
+      <section className={`wrap ${styles.upcoming}`} aria-labelledby="home-events">
+        <div className={styles.heading}>
+          <h2 id="home-events">Coming up</h2>
+          <Link href="/programming">All events</Link>
+        </div>
+        <ComingUp />
+      </section>
+      <HouseSlider home />
+      <section className={`wrap ${styles.updates}`} aria-labelledby="home-news">
+        <div>
+          <div className={styles.heading}>
+            <h2 id="home-news">Residence news</h2>
+            <Link href="/news">All news</Link>
+          </div>
+          <ul className={styles.stories}>
+            {news.map((item) => (
+              <li key={item.id}>
+                <Link href={`/news?article=${item.id}#article`}>{item.title}</Link>
+                <p>{item.summary}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className={styles.follow}>
+          {newsletterCover && (
+            <Link href="/news#archive" className={styles.cover} aria-label="Newsletter archive">
+              <Image src={newsletterCover} alt="RRRA newsletter cover" fill sizes="(max-width: 700px) 92vw, 32vw" />
+            </Link>
+          )}
+          <h3>Follow RRRA</h3>
+          <ul>
+            <li>
+              <Link href="/news#archive">
+                <PhosphorIcon icon={newsletterIcon} /> Newsletter archive
+              </Link>
+            </li>
+            <li>
+              <a href={instagram}>
+                <PhosphorIcon icon={instagramIcon} /> @rrra.cu on Instagram
+              </a>
+            </li>
+          </ul>
+          {socialSlots.length > 0 && (
+            <div className={styles.socialPhotos}>
+              {socialSlots.map((slot) => (
+                <a key={slot} href={instagram} aria-label="View RRRA on Instagram">
+                  <MediaFrame slot={slot} className={styles.socialMedia} alt="From RRRA on Instagram" />
+                </a>
+              ))}
             </div>
-          </div>
-        </section>
-      </AnimatedSection>
-
-      {/* 3D Interactive Residence Map */}
-      <AnimatedSection delay={0.3}>
-        <div className="container mx-auto px-4">
-          <CampusMap3D />
+          )}
         </div>
-      </AnimatedSection>
-      
-      {/* Features Section */}
-      <AnimatedSection delay={0.5}>
-        <div className="container mx-auto px-4 mt-24">
-          <div className="grid md:grid-cols-3 gap-8">
-            <AnimatedCard delay={0.6}>
-              <div className="text-center space-y-4 p-6">
-                <div className="w-16 h-16 bg-primary/10 rounded-lg flex items-center justify-center mx-auto">
-                  <House className="h-8 w-8 text-primary" />
-                </div>
-                <h3 className="text-xl font-semibold text-foreground">Modern Living Spaces</h3>
-                <p className="text-muted-foreground">
-                  Comfortable, well-equipped residences designed for academic success and personal growth.
-                </p>
-              </div>
-            </AnimatedCard>
-            
-            <AnimatedCard delay={0.7}>
-              <div className="text-center space-y-4 p-6">
-                <div className="w-16 h-16 bg-primary/10 rounded-lg flex items-center justify-center mx-auto">
-                  <Users className="h-8 w-8 text-primary" />
-                </div>
-                <h3 className="text-xl font-semibold text-foreground">Vibrant Community</h3>
-                <p className="text-muted-foreground">
-                  Connect with fellow students through events, activities, and shared experiences.
-                </p>
-              </div>
-            </AnimatedCard>
-            
-            <AnimatedCard delay={0.8}>
-              <div className="text-center space-y-4 p-6">
-                <div className="w-16 h-16 bg-primary/10 rounded-lg flex items-center justify-center mx-auto">
-                  <Heart className="h-8 w-8 text-primary" />
-                </div>
-                <h3 className="text-xl font-semibold text-foreground">Student Support</h3>
-                <p className="text-muted-foreground">
-                  Dedicated support services and advocacy to ensure your residence experience is positive.
-                </p>
-              </div>
-            </AnimatedCard>
-          </div>
+      </section>
+      <section className={`wrap ${styles.roles}`} id="get-involved" aria-labelledby="home-involvement">
+        <div>
+          <PhosphorIcon icon={volunteeringIcon} size={25} />
+          <h2 id="home-involvement">Get involved</h2>
         </div>
-      </AnimatedSection>
-      
-      {/* Interactive CTA Cards */}
-      <AnimatedSection delay={0.9}>
-        <InteractiveCTACards />
-      </AnimatedSection>
+        <ul className={styles.roleList}>
+          {roles.map(({ name, href }) => (
+            <li key={name}>
+              <a href={href}>
+                <span>{name}</span>
+                <span>{href === volunteer ? "Apply" : "Ask about openings"}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
     </div>
   )
 }

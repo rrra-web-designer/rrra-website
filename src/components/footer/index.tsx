@@ -1,5 +1,0 @@
-export { Footer } from "./footer"
-export { FooterBrand } from "./brand"
-export { FooterSection } from "./section"
-export { FooterBar } from "./bar"
-export { SocialLink, type SocialLinkProps } from "./social-link"

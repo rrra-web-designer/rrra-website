@@ -1,4 +1,3 @@
-import { Header } from "@/components/header"
 import { EssentialResources } from "@/components/essential-resources"
 import { ResourceLibrary } from "@/components/resource-library"
 import { ProTips } from "@/components/pro-tips"
@@ -11,16 +10,15 @@ import { AnimatedSection } from "@/components/apple-page-transition"
 export default function ResourcesPage() {
   return (
     <div className="bg-background">
-      <Header />
       
       {/* Page Header */}
       <AnimatedSection delay={0}>
         <section className="max-w-6xl mx-auto px-4 md:px-6 lg:px-8 py-10 md:py-14">
           <div className="text-center space-y-6 max-w-4xl mx-auto">
-            <Badge variant="outline" className="bg-primary/10 text-primary border-primary/30">
+            <Badge variant="outline" className="rounded-sm bg-muted text-foreground border-border">
               Resources & Support
             </Badge>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight text-foreground">
               Resources
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
@@ -30,7 +28,7 @@ export default function ResourcesPage() {
         </section>
       </AnimatedSection>
 
-      <main role="main">
+      <div>
         {/* Essential Resources Section */}
         <AnimatedSection delay={0.2}>
           <EssentialResources />
@@ -63,7 +61,7 @@ export default function ResourcesPage() {
         <AnimatedSection delay={0.6}>
           <EmergencyContacts />
         </AnimatedSection>
-      </main>
+      </div>
     </div>
   )
 }

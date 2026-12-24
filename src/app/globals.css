@@ -45,25 +45,25 @@
 }
 
 :root {
-  --radius: 0.625rem;
+  --radius: 0.5rem;
   --background: #FFFFFF;
-  --foreground: #000000;
+  --foreground: #222225;
   --card: #FFFFFF;
-  --card-foreground: #000000;
+  --card-foreground: #222225;
   --popover: #FFFFFF;
-  --popover-foreground: #000000;
+  --popover-foreground: #222225;
   --primary: #c1111f;
   --primary-foreground: #FFFFFF;
-  --secondary: #F8F9FA;
-  --secondary-foreground: #000000;
-  --muted: #F8F9FA;
-  --muted-foreground: #6C757D;
-  --accent: #a7c957;
-  --accent-foreground: #000000;
+  --secondary: #f5f4f2;
+  --secondary-foreground: #222225;
+  --muted: #f5f4f2;
+  --muted-foreground: #626167;
+  --accent: #f3efed;
+  --accent-foreground: #222225;
   --destructive: #c1111f;
   --destructive-foreground: #FFFFFF;
-  --border: #DEE2E6;
-  --input: #DEE2E6;
+  --border: #dfdcd8;
+  --input: #a5a1a0;
   --ring: #c1111f;
   --chart-1: #c1111f;
   --chart-2: #229ebc;
@@ -82,25 +82,25 @@
 }
 
 .dark {
-  --background: #000000;
-  --foreground: #FFFFFF;
-  --card: #1A1A1A;
-  --card-foreground: #FFFFFF;
-  --popover: #1A1A1A;
-  --popover-foreground: #FFFFFF;
-  --primary: #229ebc;
-  --primary-foreground: #FFFFFF;
-  --secondary: #2D2D2D;
-  --secondary-foreground: #FFFFFF;
-  --muted: #2D2D2D;
-  --muted-foreground: #B0B0B0;
-  --accent: #8ecae6;
-  --accent-foreground: #000000;
+  --background: #171719;
+  --foreground: #f5f4f2;
+  --card: #211f21;
+  --card-foreground: #f5f4f2;
+  --popover: #211f21;
+  --popover-foreground: #f5f4f2;
+  --primary: #ff8e95;
+  --primary-foreground: #281416;
+  --secondary: #282729;
+  --secondary-foreground: #f5f4f2;
+  --muted: #282729;
+  --muted-foreground: #c2bec3;
+  --accent: #393235;
+  --accent-foreground: #f5f4f2;
   --destructive: #c1111f;
   --destructive-foreground: #FFFFFF;
-  --border: #404040;
-  --input: #404040;
-  --ring: #229ebc;
+  --border: #484448;
+  --input: #827d82;
+  --ring: #ff8e95;
   --chart-1: #229ebc;
   --chart-2: #8ecae6;
   --chart-3: #a7c957;
@@ -160,13 +160,4 @@
   body {
     @apply bg-background text-foreground;
   }
-}
-
-/* Prevent flash of content during home page load */
-.home-loading {
-  visibility: hidden;
-}
-
-.home-loading.ready {
-  visibility: visible;
 }
