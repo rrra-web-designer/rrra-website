@@ -1,50 +1,42 @@
 [
   {
-    "title": "Residence Handbook 2024-25",
+    "title": "Residence Standards",
     "summary": "Complete guide to residence policies, procedures, and community standards",
-    "href": "/resources/handbook-2024-25.pdf",
-    "thumb": "/images/resources/handbook-thumb.jpg"
+    "href": "https://housing.carleton.ca/current-residents/policies-procedures-and-rules/"
   },
   {
     "title": "Academic Success Guide",
     "summary": "Tips and strategies for academic excellence while living in residence",
-    "href": "/resources/academic-success.pdf",
-    "thumb": "/images/resources/academic-thumb.jpg"
+    "href": "https://carleton.ca/csas/"
   },
   {
     "title": "Mental Health Resources",
     "summary": "Support services and wellness programs available to residents",
-    "href": "/resources/mental-health.pdf",
-    "thumb": "/images/resources/wellness-thumb.jpg"
+    "href": "https://wellness.carleton.ca/"
   },
   {
     "title": "Campus Safety Guide",
     "summary": "Essential safety information and emergency procedures",
-    "href": "/resources/safety-guide.pdf",
-    "thumb": "/images/resources/safety-thumb.jpg"
+    "href": "https://carleton.ca/safety/"
   },
   {
     "title": "Residence Life Programming",
     "summary": "Community events, activities, and engagement opportunities",
-    "href": "/resources/programming-guide.pdf",
-    "thumb": "/images/resources/events-thumb.jpg"
+    "href": "/programming"
   },
   {
     "title": "Technology Support",
     "summary": "Wi-Fi setup, IT support, and tech troubleshooting guides",
-    "href": "/resources/tech-support.pdf",
-    "thumb": "/images/resources/tech-thumb.jpg"
+    "href": "https://carleton.ca/its/"
   },
   {
     "title": "Dining Services Guide",
     "summary": "Meal plans, dining locations, and food service information",
-    "href": "/resources/dining-guide.pdf",
-    "thumb": "/images/resources/dining-thumb.jpg"
+    "href": "https://dining.carleton.ca/"
   },
   {
     "title": "Financial Aid & Bursaries",
     "summary": "Funding opportunities and financial support for students",
-    "href": "/resources/financial-aid.pdf",
-    "thumb": "/images/resources/financial-thumb.jpg"
+    "href": "https://carleton.ca/awards/"
   }
 ]

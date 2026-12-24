@@ -1,5 +1,7 @@
 "use client"
 
+import { useReducedMotion } from "@/lib/use-reduced-motion"
+
 import { useRef, useEffect, useState } from "react"
 import { motion, useScroll, useTransform } from "framer-motion"
 import { Filter, Bookmark, MessageCircle } from "lucide-react"
@@ -28,17 +30,10 @@ const proTipBlocks = [
   }
 ]
 
-function hasReducedMotion() {
-  if (typeof window !== "undefined") {
-    return window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  }
-  return false
-}
-
 export function ProTips() {
   const containerRef = useRef<HTMLDivElement>(null)
   const [activeIndex, setActiveIndex] = useState(0)
-  const shouldAnimate = !hasReducedMotion()
+  const shouldAnimate = !useReducedMotion()
 
   const { scrollYProgress } = useScroll({
     target: containerRef,

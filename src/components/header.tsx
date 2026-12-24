@@ -1,161 +1,172 @@
 "use client"
 
-import { ThemeToggle } from "@/components/theme-toggle"
 import Link from "next/link"
-import {
-  NavigationMenu,
-  NavigationMenuContent,
-  NavigationMenuItem,
-  NavigationMenuLink,
-  NavigationMenuList,
-  NavigationMenuTrigger,
-} from "@/components/ui/navigation-menu"
-import { cn } from "@/lib/utils"
-import { Users, Newspaper } from "lucide-react"
-import React, { useState, useEffect } from "react"
+import { usePathname } from "next/navigation"
+import { useEffect, useState } from "react"
+import { ArrowRight, ChevronDown, Megaphone, Menu, Search, X } from "lucide-react"
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "./ui/sheet"
+import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "./ui/dialog"
+import { Input } from "./ui/input"
+import { routes } from "@/data/rrra"
+import { houses } from "@/data/houses"
+import { news } from "@/data/news"
+import { events } from "@/data/events"
 
-const ListItem = React.forwardRef<
-  React.ElementRef<"a">,
-  React.ComponentPropsWithoutRef<"a"> & { title: string }
->(({ className, title, children, ...props }, ref) => {
+const noticeKey = "rrra-volunteers-2026-27"
+
+function Announcements() {
+  const [hidden, setHidden] = useState(false)
+  const [expanded, setExpanded] = useState(false)
+  useEffect(() => {
+    try {
+      setHidden(sessionStorage.getItem(noticeKey) === "hidden")
+    } catch {
+      /* Session storage is optional. */
+    }
+  }, [])
+  if (hidden) return null
   return (
-    <li>
-      <NavigationMenuLink asChild>
-        <a
-          ref={ref}
-          className={cn(
-            "block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-nav-hover/10 hover:text-foreground focus:bg-nav-hover/10 focus:text-foreground",
-            className
-          )}
-          {...props}
+    <aside className="notice" aria-label="Announcements">
+      <div className="wrap notice-line">
+        <Megaphone size={18} aria-hidden />
+        <Link href="/#get-involved">
+          Join the 2026/27 volunteer team <ArrowRight size={16} />
+        </Link>
+        <button
+          aria-label="More announcements"
+          aria-expanded={expanded}
+          onClick={() => setExpanded(!expanded)}
         >
-          <div className="text-sm font-medium leading-none flex items-center">{title}</div>
-          <p className="line-clamp-2 text-sm leading-snug text-muted-foreground flex items-center">
-            {children}
-          </p>
-        </a>
-      </NavigationMenuLink>
-    </li>
+          <ChevronDown size={17} />
+        </button>
+        <button
+          className="dismiss"
+          aria-label="Dismiss announcements"
+          onClick={() => {
+            setHidden(true)
+            try {
+              sessionStorage.setItem(noticeKey, "hidden")
+            } catch {
+              /* Keep dismissal in memory. */
+            }
+          }}
+        >
+          <X size={18} />
+        </button>
+      </div>
+      {expanded && (
+        <Link className="extra-notice" href="/governance#elections">
+          Explore council nominations and elections <ArrowRight size={16} />
+        </Link>
+      )}
+    </aside>
   )
-})
-ListItem.displayName = "ListItem"
+}
+
+const destinations = [
+  ...routes.map(([label, href]) => ({ label, href })),
+  { label: "Contact and office hours", href: "/about#office" },
+  { label: "Campus Safety and emergency contacts", href: "/services#emergency-contacts-title" },
+  { label: "Get involved · Jobs and volunteering", href: "/#get-involved" },
+  { label: "House Games · Standings", href: "/houses" },
+  { label: "Resources and support", href: "/services#essential-resources" },
+  { label: "Newsletter archive", href: "/news#archive" },
+  { label: "Council elections", href: "/governance#elections" },
+  ...houses.map((house) => ({
+    label: (house.slug === "lennox" ? "Lennox and Addington" : house.name) + " House",
+    href: "/houses?house=" + house.slug,
+  })),
+  ...events.map((event) => ({
+    label: event.title + " · " + event.category,
+    href: "/programming?event=" + event.id,
+  })),
+  ...news.map((article) => ({ label: article.title, href: "/news?article=" + article.id + "#article" })),
+]
+
+function SiteSearch() {
+  const [open, setOpen] = useState(false)
+  const [query, setQuery] = useState("")
+  const search = query.trim().toLowerCase()
+  const matches = search
+    ? destinations.filter((item) => item.label.toLowerCase().includes(search))
+    : destinations.slice(0, 7)
+  return (
+    <Dialog
+      open={open}
+      onOpenChange={(value) => {
+        setOpen(value)
+        setQuery("")
+      }}
+    >
+      <DialogTrigger className="icon-action" aria-label="Search RRRA">
+        <Search size={22} />
+      </DialogTrigger>
+      <DialogContent aria-describedby={undefined} className="max-h-[85dvh] overflow-auto">
+        <DialogTitle>Search RRRA</DialogTitle>
+        <Input
+          placeholder="Search events, houses and services"
+          aria-label="Search the site"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") document.querySelector<HTMLAnchorElement>(".search-matches a")?.click()
+          }}
+        />
+        <div className="search-matches">
+          {matches.map(({ label, href }) => (
+            <Link href={href} key={href} onClick={() => setOpen(false)}>
+              {label}
+              <ArrowRight size={17} />
+            </Link>
+          ))}
+          {!matches.length && <p role="status">No results. Try a house name or event category.</p>}
+        </div>
+      </DialogContent>
+    </Dialog>
+  )
+}
 
 export function Header() {
-  const [isMounted, setIsMounted] = useState(false)
-
-  useEffect(() => {
-    setIsMounted(true)
-  }, [])
-
-  if (!isMounted) {
-    return (
-      <header className="sticky top-0 z-40 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-        <div className="container flex h-16 items-center">
-          {/* RRRA Logo */}
-          <Link href="/" className="flex items-center hover:opacity-80 transition-opacity">
-            <div className="bg-primary px-3 py-2 rounded-md">
-              <div className="flex gap-0 text-2xl font-bold tracking-tighter text-primary-foreground">
-                <span>RR</span>
-                <span>RA</span>
-              </div>
-            </div>
+  const path = usePathname()
+  const [menu, setMenu] = useState(false)
+  const links = routes.map(([label, href]) => (
+    <Link
+      key={href}
+      href={href}
+      onClick={() => setMenu(false)}
+      aria-current={path === href || (path === "/resources" && href === "/services") ? "page" : undefined}
+    >
+      {label}
+    </Link>
+  ))
+  return (
+    <>
+      <Announcements />
+      <header className="masthead">
+        <div className="wrap mast-inner">
+          <Link href="/" className="wordmark" aria-label="RRRA home">
+            <span className="rrra-mark">RRRA</span>
+            <span>
+              Rideau River
+              <br />
+              Residence Association
+            </span>
           </Link>
-          {/* Spacer to push navigation to the right */}
-          <div className="flex-1"></div>
-          {/* Simple loading state for navigation */}
-          <div className="flex items-center space-x-4">
-            <div className="h-8 w-48 bg-muted animate-pulse rounded"></div>
-          </div>
+          <nav aria-label="Main">{links}</nav>
+          <SiteSearch />
+          <Sheet open={menu} onOpenChange={setMenu}>
+            <SheetTrigger aria-label="Open menu" className="mobile-menu icon-action">
+              <Menu />
+            </SheetTrigger>
+            <SheetContent aria-describedby={undefined} className="p-6 overflow-auto">
+              <SheetTitle>RRRA</SheetTitle>
+              <nav className="mobile-links" aria-label="Mobile">
+                {links}
+              </nav>
+            </SheetContent>
+          </Sheet>
         </div>
       </header>
-    )
-  }
-
-  return (
-    <header className="sticky top-0 z-40 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container flex h-16 items-center">
-        {/* RRRA Logo */}
-        <Link href="/" className="flex items-center hover:opacity-80 transition-opacity">
-          <div className="bg-primary px-3 py-2 rounded-md">
-            <div className="flex gap-0 text-2xl font-bold tracking-tighter text-primary-foreground">
-              <span>RR</span>
-              <span>RA</span>
-            </div>
-          </div>
-        </Link>
-
-        {/* Spacer to push navigation to the right */}
-        <div className="flex-1"></div>
-
-        {/* Navigation and Theme Toggle */}
-        <div className="flex items-center space-x-4">
-          <NavigationMenu className="hidden md:flex" viewport={true}>
-            <NavigationMenuList>
-              <NavigationMenuItem key="about">
-                <NavigationMenuTrigger className="text-sm font-medium text-muted-foreground hover:text-foreground hover:!bg-nav-hover/10 data-[state=open]:!bg-nav-hover/10 focus:!bg-nav-hover/10">
-                  About
-                </NavigationMenuTrigger>
-                <NavigationMenuContent>
-                  <div className="grid gap-3 p-6 w-[400px] lg:w-[500px] lg:grid-cols-[.75fr_1fr]">
-                    <div className="row-span-3">
-                      <NavigationMenuLink asChild>
-                        <a
-                          className="flex h-full w-full select-none flex-col justify-end rounded-md bg-gradient-to-b from-muted/50 to-muted p-6 no-underline outline-none focus:shadow-md hover:!bg-nav-hover/10 hover:!bg-none focus:!bg-nav-hover/10 focus:!bg-none transition-all"
-                          href="/about"
-                        >
-                          <div className="mb-2 mt-4 text-lg font-medium">
-                            About RRRA
-                          </div>
-                          <p className="text-sm leading-tight text-muted-foreground">
-                            Learn about our mission, vision, and how we serve the residence community.
-                          </p>
-                        </a>
-                      </NavigationMenuLink>
-                    </div>
-                    <ListItem href="/about/executives" title="Executives">
-                      <Users className="mr-2 h-4 w-4" />
-                      Meet our leadership team and schedule appointments
-                    </ListItem>
-                    <ListItem href="/about/news" title="News & Updates">
-                      <Newspaper className="mr-2 h-4 w-4" />
-                      Latest RRRA news, announcements, and updates
-                    </ListItem>
-                  </div>
-                </NavigationMenuContent>
-              </NavigationMenuItem>
-              
-              <NavigationMenuItem key="events">
-                <NavigationMenuLink 
-                  href="/events"
-                  className="group inline-flex h-10 w-max items-center justify-center rounded-md bg-background px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-nav-hover/10 hover:text-foreground focus:bg-nav-hover/10 focus:text-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:bg-nav-hover/20 data-[state=open]:bg-nav-hover/20"
-                >
-                  Events
-                </NavigationMenuLink>
-              </NavigationMenuItem>
-              
-              <NavigationMenuItem key="resources">
-                <NavigationMenuLink 
-                  href="/resources"
-                  className="group inline-flex h-10 w-max items-center justify-center rounded-md bg-background px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-nav-hover/10 hover:text-foreground focus:bg-nav-hover/10 focus:text-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:bg-nav-hover/20 data-[state=open]:bg-nav-hover/20"
-                >
-                  Resources
-                </NavigationMenuLink>
-              </NavigationMenuItem>
-              
-              <NavigationMenuItem key="council">
-                <NavigationMenuLink 
-                  href="/council"
-                  className="group inline-flex h-10 w-max items-center justify-center rounded-md bg-background px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-nav-hover/10 hover:text-foreground focus:bg-nav-hover/10 focus:text-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:bg-nav-hover/20 data-[state=open]:bg-nav-hover/20"
-                >
-                  Council
-                </NavigationMenuLink>
-              </NavigationMenuItem>
-            </NavigationMenuList>
-          </NavigationMenu>
-          
-          <ThemeToggle />
-        </div>
-      </div>
-    </header>
+    </>
   )
 }

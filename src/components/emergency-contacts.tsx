@@ -1,5 +1,6 @@
 "use client"
 
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "./ui/sheet"
 import { Phone, Headphones, Home, HeartPulse } from "lucide-react"
 import { Card, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
@@ -14,8 +15,8 @@ const emergencyCards = [
   },
   {
     label: "Residence Desk",
-    value: "(613) 520-2600", 
-    href: "tel:+16135202600",
+    value: "(613) 520-5609",
+    href: "tel:+16135205609",
     icon: Headphones,
     description: "Front desk support and general inquiries"
   },
@@ -29,7 +30,7 @@ const emergencyCards = [
   {
     label: "Mental Health Support",
     value: "24/7 line",
-    href: "/support/mental-health",
+    href: "https://wellness.carleton.ca/get-help-now/",
     icon: HeartPulse,
     description: "Crisis support and mental health resources"
   }
@@ -58,7 +59,7 @@ export function EmergencyContacts() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {emergencyCards.map((card, index) => {
+          {emergencyCards.map((card) => {
             const IconComponent = card.icon
             const isPhoneLink = card.href.startsWith("tel:")
             
@@ -115,6 +116,8 @@ export function EmergencyContacts() {
             <p className="text-muted-foreground mb-6">
               Access our comprehensive support resources and contact information
             </p>
+            <Sheet>
+            <SheetTrigger asChild>
             <Button
               size="lg"
               className="bg-primary hover:bg-primary/90 text-primary-foreground border-0 rounded-xl font-medium transition-all duration-300 min-h-[48px] px-8"
@@ -122,19 +125,15 @@ export function EmergencyContacts() {
               <Phone className="h-5 w-5 mr-2" />
               Open Support Drawer
             </Button>
+            </SheetTrigger>
+            <SheetContent className="p-6" aria-describedby={undefined}>
+              <SheetTitle>Emergency contacts</SheetTitle>
+              {emergencyCards.map(card => <a className="py-3 underline" href={card.href} key={card.label}>{card.label} · {card.value}</a>)}
+            </SheetContent>
+            </Sheet>
           </div>
         </div>
 
-        {/* Help icon for larger screens */}
-        <div className="hidden md:block fixed bottom-8 right-8 z-50">
-          <Button
-            size="icon"
-            className="w-14 h-14 bg-primary hover:bg-primary/90 text-primary-foreground rounded-full shadow-lg hover:shadow-xl transition-all duration-300"
-            aria-label="Quick access to emergency contacts"
-          >
-            <Phone className="h-6 w-6" />
-          </Button>
-        </div>
       </div>
     </section>
   )

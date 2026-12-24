@@ -1,5 +1,8 @@
 "use client"
 
+import { useReducedMotion } from "@/lib/use-reduced-motion"
+
+import { officeHours } from "@/lib/hours"
 import { motion } from "framer-motion"
 import { Briefcase, Building2, Train, MapPin, Mail, Clock, ExternalLink } from "lucide-react"
 import { Card, CardContent } from "@/components/ui/card"
@@ -16,7 +19,7 @@ const essentialCards = [
     span: "md:col-span-6",
     cta: { 
       label: "Get alerts", 
-      href: "/resources/jobs#alerts",
+      href: "mailto:info@rrra.ca?subject=Job%20alerts",
       ariaLabel: "Get job alerts from RRRA"
     }
   },
@@ -41,7 +44,7 @@ const essentialCards = [
   {
     id: "visit-us",
     title: "Visit Us",
-    subtitle: "232 Residence Commons, 1233 Colonel By Dr, K1S 5B7, BOX 1",
+    subtitle: "Teraanga Commons, 1125 Colonel By Drive, K1S 5B6",
     body: "Note: offices may be closed—check for updates.",
     icon: MapPin,
     span: "md:col-span-4",
@@ -66,22 +69,15 @@ const essentialCards = [
   {
     id: "hours",
     title: "Office Hours",
-    subtitle: "Mon–Fri · 9am–5pm",
+    subtitle: officeHours,
     icon: Clock,
     span: "md:col-span-12"
     // Removed CTA button
   }
 ]
 
-function hasReducedMotion() {
-  if (typeof window !== "undefined") {
-    return window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  }
-  return false
-}
-
 export function EssentialResources() {
-  const shouldAnimate = !hasReducedMotion()
+  const shouldAnimate = !useReducedMotion()
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -101,7 +97,7 @@ export function EssentialResources() {
       y: 0,
       transition: {
         duration: shouldAnimate ? 0.45 : 0,
-        ease: "easeOut"
+        ease: "easeOut" as const
       }
     }
   }
@@ -142,7 +138,7 @@ export function EssentialResources() {
               variants={containerVariants}
               className="grid gap-6 md:gap-8 md:grid-cols-12 items-stretch"
             >
-              {essentialCards.map((card, index) => {
+              {essentialCards.map((card) => {
                 const IconComponent = card.icon
                 const isPrimary = card.primary
                 

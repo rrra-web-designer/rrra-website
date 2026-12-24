@@ -1,139 +1,206 @@
-"use client"
+import Image from "next/image"
+import Link from "next/link"
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Instagram,
+  Trophy,
+  Star,
+  HandHeart,
+  Newspaper,
+  Camera,
+  CalendarDays,
+} from "lucide-react"
+import { OfficeStatus } from "@/components/office-status"
+import { QuickAccessGrid } from "@/components/quick-access-grid"
+import { Standings } from "@/components/standings"
+import { ComingUp } from "@/components/event-card"
+import { MediaFrame } from "@/components/media-frame"
+import { houseDirectory, standingsDate } from "@/data/houses"
+import { news } from "@/data/news"
+import { volunteer, instagram } from "@/data/rrra"
+import { eventImage } from "@/data/assets"
+import { media } from "@/lib/media"
+import styles from "./home.module.css"
 
-import { useEffect, useState } from "react"
-import { LogoIntro } from "@/components/logo-intro"
-import { Header } from "@/components/header"
-import { PhotoSliderBackground } from "@/components/photo-slider-background"
-import { CampusMap3D } from "@/components/CampusMap3D"
-import { InteractiveCTACards } from "@/components/interactive-cta-cards"
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
-import { ArrowRight, House, Users, Heart } from "lucide-react"
-import { useAppContext } from "@/context/app-context"
-import { AnimatedSection, AnimatedCard } from "@/components/apple-page-transition"
+export const revalidate = 3600
 
-// Hero images for background
-const heroImages = [
-  "/IMG_4471-scaled-1920w.webp"
+function Hero() {
+  const main = media("hero-main")
+  const side = media("hero-side-1")
+  return (
+    <section className={styles.hero}>
+      <div className={`wrap ${styles.welcome}`}>
+        <div className={styles.intro}>
+          <OfficeStatus />
+          <h1>
+            Welcome to the
+            <br />
+            <span>neighbourhood</span>
+          </h1>
+          <p>
+            We’re RRRA, your residence association at Carleton University. Run by residents, for residents.
+          </p>
+          <Link className={styles.cta} href="/about">
+            About RRRA <ArrowRight size={19} />
+          </Link>
+        </div>
+        <div className={styles.collage}>
+          <Link className={styles.snapshot} href="/programming" aria-label="Explore residence events">
+            <Image
+              src={main ?? eventImage(10)}
+              alt={main ? "Life in residence" : "Two students laughing on a walk together"}
+              fill
+              priority
+              sizes="(max-width: 700px) 85vw, 45vw"
+            />
+          </Link>
+          <Link
+            className={styles.concert}
+            href="/programming?category=Social"
+            aria-label="Explore social events"
+          >
+            <Image
+              src={side ?? eventImage(1)}
+              alt={side ? "Residence social" : "A crowd underneath bright stage lights"}
+              fill
+              sizes="(max-width: 700px) 38vw, 18vw"
+            />
+          </Link>
+          <div className={styles.sticker} aria-hidden="true">
+            <i />
+            <b />
+          </div>
+          <MediaFrame slot="hero-side-2" alt="" className={styles.backPaper} />
+          <span className={styles.shine} aria-hidden>
+            <i />
+          </span>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+const roles = [
+  {
+    name: "Programming Assistant",
+    icon: CalendarDays,
+    href: "mailto:info@rrra.ca?subject=Programming%20Assistant%20opportunities",
+  },
+  {
+    name: "Media Assistant",
+    icon: Camera,
+    href: "mailto:info@rrra.ca?subject=Media%20Assistant%20opportunities",
+  },
+  { name: "2026/27 volunteer team", icon: HandHeart, href: volunteer },
 ]
 
 export default function Home() {
-  const { shouldShowIntro, setShouldShowIntro } = useAppContext()
-  const [isContentReady, setIsContentReady] = useState(false)
-
-  useEffect(() => {
-    if (!shouldShowIntro) {
-      // Small delay to ensure smooth transition
-      const timer = setTimeout(() => setIsContentReady(true), 100)
-      return () => clearTimeout(timer)
-    }
-  }, [shouldShowIntro])
-
-  function handleIntroComplete() {
-    setShouldShowIntro(false)
-  }
-
-  if (shouldShowIntro) {
-    return <LogoIntro onIntroComplete={handleIntroComplete} />
-  }
-
   return (
-    <div className={`bg-background home-loading ${isContentReady ? 'ready' : ''}`}>
-      <Header />
-      
-      {/* Hero Section with Background */}
-      <AnimatedSection delay={0}>
-        <section className="relative container mx-auto px-4 py-16 md:py-24 overflow-hidden">
-          {/* Background - show image slider */}
-          <PhotoSliderBackground 
-            images={heroImages}
-            autoSlideInterval={6000}
-            className="rounded-3xl"
-          />
-          
-          {/* Hero Content with white text for visibility over photo */}
-          <div className="relative z-10 text-center space-y-8 max-w-4xl mx-auto">
-            <Badge variant="outline" className="mb-4 bg-white/10 text-white border-white/30 backdrop-blur-sm">
-              Welcome to RRRA
-            </Badge>
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white drop-shadow-2xl">
-              Your Home
-              <span className="block text-white drop-shadow-2xl">Away From</span>
-              <span className="block drop-shadow-2xl">Home</span>
-            </h1>
-            
-            <p className="text-xl md:text-2xl text-white/90 max-w-3xl mx-auto leading-relaxed drop-shadow-lg">
-              Building community, fostering connections, and enhancing your residence experience. 
-              Welcome to the Rideau River Residence Association.
-            </p>
-            
-            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-8">
-              <Button size="lg" className="text-lg px-8 py-6 bg-white/90 text-black hover:bg-white">
-                Join Our Community
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Button>
-              <Button variant="outline" size="lg" className="text-lg px-8 py-6 border-white text-white hover:bg-white hover:text-black backdrop-blur-sm bg-white/10">
-                Explore Residences
-              </Button>
+    <div className={styles.home}>
+      <Hero />
+      <QuickAccessGrid />
+      <section className={`wrap ${styles.upcoming}`}>
+        <div className={styles.heading}>
+          <h2>Coming up</h2>
+          <Link href="/programming">
+            All events <ArrowRight size={19} />
+          </Link>
+        </div>
+        <ComingUp />
+      </section>
+      <section className={styles.games}>
+        <div className={`wrap ${styles.gameGrid}`}>
+          <div>
+            <div className={styles.gamesLabel}>
+              <Trophy size={22} /> House Games
             </div>
+            <h2>
+              Twelve houses,
+              <br />
+              one neighbourhood.
+            </h2>
+            <div className={styles.houseLinks}>
+              {houseDirectory.map((house) => (
+                <Link
+                  key={house.slug}
+                  href={"/houses?house=" + house.slug}
+                  style={{ backgroundColor: house.color, color: house.ink }}
+                >
+                  {house.name}
+                </Link>
+              ))}
+            </div>
+            <Link className={styles.cta} href="/houses">
+              Explore House Games <ArrowRight size={19} />
+            </Link>
           </div>
-        </section>
-      </AnimatedSection>
-
-      {/* 3D Interactive Residence Map */}
-      <AnimatedSection delay={0.3}>
-        <div className="container mx-auto px-4">
-          <CampusMap3D />
-        </div>
-      </AnimatedSection>
-      
-      {/* Features Section */}
-      <AnimatedSection delay={0.5}>
-        <div className="container mx-auto px-4 mt-24">
-          <div className="grid md:grid-cols-3 gap-8">
-            <AnimatedCard delay={0.6}>
-              <div className="text-center space-y-4 p-6">
-                <div className="w-16 h-16 bg-primary/10 rounded-lg flex items-center justify-center mx-auto">
-                  <House className="h-8 w-8 text-primary" />
-                </div>
-                <h3 className="text-xl font-semibold text-foreground">Modern Living Spaces</h3>
-                <p className="text-muted-foreground">
-                  Comfortable, well-equipped residences designed for academic success and personal growth.
-                </p>
-              </div>
-            </AnimatedCard>
-            
-            <AnimatedCard delay={0.7}>
-              <div className="text-center space-y-4 p-6">
-                <div className="w-16 h-16 bg-primary/10 rounded-lg flex items-center justify-center mx-auto">
-                  <Users className="h-8 w-8 text-primary" />
-                </div>
-                <h3 className="text-xl font-semibold text-foreground">Vibrant Community</h3>
-                <p className="text-muted-foreground">
-                  Connect with fellow students through events, activities, and shared experiences.
-                </p>
-              </div>
-            </AnimatedCard>
-            
-            <AnimatedCard delay={0.8}>
-              <div className="text-center space-y-4 p-6">
-                <div className="w-16 h-16 bg-primary/10 rounded-lg flex items-center justify-center mx-auto">
-                  <Heart className="h-8 w-8 text-primary" />
-                </div>
-                <h3 className="text-xl font-semibold text-foreground">Student Support</h3>
-                <p className="text-muted-foreground">
-                  Dedicated support services and advocacy to ensure your residence experience is positive.
-                </p>
-              </div>
-            </AnimatedCard>
+          <div className={styles.leaders}>
+            <h3>Top five</h3>
+            <p>Sample standings · {standingsDate.label}</p>
+            <Standings limit={5} />
+            <Link href="/houses#standings">
+              Full standings <ArrowRight size={18} />
+            </Link>
           </div>
         </div>
-      </AnimatedSection>
-      
-      {/* Interactive CTA Cards */}
-      <AnimatedSection delay={0.9}>
-        <InteractiveCTACards />
-      </AnimatedSection>
+      </section>
+      <section className={`wrap ${styles.updates}`}>
+        <div>
+          <div className={styles.heading}>
+            <h2>Community updates</h2>
+          </div>
+          {news.map((item) => (
+            <Link className={styles.story} href={"/news?article=" + item.id + "#article"} key={item.id}>
+              {item.title} <ArrowUpRight />
+            </Link>
+          ))}
+        </div>
+        <Link href="/news#archive" className={styles.cover}>
+          <MediaFrame slot="news-cover-2026" className={styles.coverMedia} alt="RRRA newsletter cover" />
+          <Newspaper size={50} />
+          <span>
+            Newsletter archive <ArrowRight />
+          </span>
+        </Link>
+      </section>
+      <section className={`wrap ${styles.social}`}>
+        <div className={styles.heading}>
+          <h2>Life in residence</h2>
+          <a href={instagram}>
+            <Instagram size={19} /> @rrra.cu
+          </a>
+        </div>
+        <div className={styles.strip}>
+          {[1, 2, 3, 4].map((n) => (
+            <a key={n} href={instagram} aria-label="View RRRA on Instagram">
+              <MediaFrame
+                slot={"instagram-" + n}
+                className={styles.socialMedia}
+                alt="From RRRA on Instagram"
+              />
+              {n === 3 ? <Star /> : <Instagram />}
+            </a>
+          ))}
+        </div>
+      </section>
+      <section className={styles.roles} id="get-involved">
+        <div className="wrap">
+          <h2>Get involved</h2>
+          <div className={styles.roleList}>
+            {roles.map(({ name, href, icon: Icon }) => (
+              <a key={name} href={href}>
+                <Icon size={32} />
+                <strong>{name}</strong>
+                <span>
+                  {href === volunteer ? "Volunteer application" : "Ask about openings"}{" "}
+                  <ArrowUpRight size={18} />
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
     </div>
   )
 }

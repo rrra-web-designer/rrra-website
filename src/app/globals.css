@@ -161,12 +161,3 @@
     @apply bg-background text-foreground;
   }
 }
-
-/* Prevent flash of content during home page load */
-.home-loading {
-  visibility: hidden;
-}
-
-.home-loading.ready {
-  visibility: visible;
-}

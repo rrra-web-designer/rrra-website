@@ -1,5 +1,7 @@
 "use client"
 
+import { useReducedMotion } from "@/lib/use-reduced-motion"
+
 import { useState, useEffect, useCallback, useRef } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { ChevronLeft, ChevronRight, ExternalLink } from "lucide-react"
@@ -12,14 +14,6 @@ interface Resource {
   title: string
   summary: string
   href: string
-  thumb: string
-}
-
-function hasReducedMotion() {
-  if (typeof window !== "undefined") {
-    return window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  }
-  return false
 }
 
 export function ResourceLibrary() {
@@ -27,7 +21,7 @@ export function ResourceLibrary() {
   const [isPlaying, setIsPlaying] = useState(true)
   const [isHovered, setIsHovered] = useState(false)
   const intervalRef = useRef<NodeJS.Timeout | null>(null)
-  const shouldAnimate = !hasReducedMotion()
+  const shouldAnimate = !useReducedMotion()
 
   const visibleCount = 2
   const maxIndex = Math.max(0, resources.length - visibleCount)
@@ -66,7 +60,7 @@ export function ResourceLibrary() {
     setTimeout(startAutoPlay, 5000) // Resume after 5 seconds
   }, [maxIndex, startAutoPlay, stopAutoPlay])
 
-  const handleKeyDown = useCallback((event: KeyboardEvent) => {
+  const handleKeyDown = useCallback((event: React.KeyboardEvent) => {
     if (event.key === "ArrowLeft") {
       event.preventDefault()
       handlePrevious()
@@ -76,10 +70,6 @@ export function ResourceLibrary() {
     }
   }, [handlePrevious, handleNext])
 
-  useEffect(() => {
-    window.addEventListener("keydown", handleKeyDown)
-    return () => window.removeEventListener("keydown", handleKeyDown)
-  }, [handleKeyDown])
 
   const visibleResources = resources.slice(currentIndex, currentIndex + visibleCount)
   const totalSlides = Math.ceil(resources.length / visibleCount)
@@ -89,6 +79,7 @@ export function ResourceLibrary() {
     <section 
       className="max-w-6xl mx-auto px-4 md:px-6 lg:px-8 py-10 md:py-14"
       aria-labelledby="resource-library-title"
+      onKeyDown={handleKeyDown}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >

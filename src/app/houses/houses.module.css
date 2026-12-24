@@ -1,0 +1,604 @@
+.page {
+  background: #fff8ef;
+  color: #1c1821;
+}
+:global(.dark) .page,
+:global(.high-contrast) .page {
+  background: var(--background);
+  color: var(--foreground);
+}
+.page .scoresSection,
+.page .competition {
+  color: #1c1821;
+}
+
+.page :is(a, button):focus-visible,
+.spotlight :is(a, button):focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+
+.hero {
+  background: #c1111f;
+  color: #fff8ef;
+  border-bottom: 10px solid #ffd052;
+}
+
+.heroLayout {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: end;
+  gap: clamp(1.5rem, 5vw, 5rem);
+  padding-block: clamp(3rem, 7vw, 6.5rem);
+}
+
+.heroCopy,
+.scoreboard {
+  min-width: 0;
+}
+
+.heroContext {
+  margin-bottom: 1rem;
+  font-weight: 750;
+}
+
+.hero h1 {
+  font-size: clamp(4.5rem, 11vw, 11rem);
+  font-weight: 900;
+  letter-spacing: -0.055em;
+  line-height: 0.88;
+  margin: 0 0 1.6rem -0.055em;
+}
+
+.hero h1 span {
+  color: #ffd052;
+}
+
+.heroCopy > p:not(.heroContext) {
+  max-width: 38ch;
+  line-height: 1.5;
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+}
+
+.heroLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1.1rem;
+  margin-top: 1.4rem;
+}
+
+.heroButton,
+.competitionButton {
+  min-height: 2.75rem;
+  border-radius: 0.375rem;
+  padding: 0.6rem 1rem;
+  background: #1c1821;
+  color: #fff8ef;
+  font-size: 1rem;
+  font-weight: 750;
+  transition:
+    background-color 150ms,
+    color 150ms,
+    transform 150ms;
+}
+
+.heroButton {
+  background: #ffd052;
+  color: #1c1821;
+}
+
+.heroButton:hover,
+.competitionButton:hover {
+  background: #fff8ef;
+  color: #1c1821;
+  transform: translateY(-2px);
+}
+
+.heroTextLink,
+.scoreboardLink,
+.textLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+.scoreboard {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1rem, 3vw, 2.25rem);
+  border-radius: 0.65rem;
+  background: #1c1821;
+  color: #fff8ef;
+}
+
+.scoreboardTitle {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 0.5rem;
+}
+
+.scoreboardTitle svg {
+  flex: none;
+  color: #ffd052;
+}
+
+.scoreboardTitle h2 {
+  font-size: clamp(1.75rem, 3.2vw, 3.25rem);
+  font-weight: 850;
+  letter-spacing: -0.06em;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.scoreboardTitle p,
+.sampleNote {
+  font-size: 0.875rem;
+}
+
+.podium {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: 0.375rem;
+  margin-top: 0.5rem;
+}
+
+.podiumPlace {
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  min-width: 0;
+  padding: 0.75rem clamp(0.35rem, 1.35vw, 1rem);
+  border-radius: 0.375rem 0.375rem 0 0;
+  background: var(--house);
+  color: var(--house-ink);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.podiumPlace:nth-child(1) {
+  grid-area: 1 / 2;
+  min-height: 10.75rem;
+}
+
+.podiumPlace:nth-child(2) {
+  grid-area: 1 / 1;
+  min-height: 8.75rem;
+}
+
+.podiumPlace:nth-child(3) {
+  grid-area: 1 / 3;
+  min-height: 7.25rem;
+}
+
+.podiumPlace span:first-child {
+  font-size: clamp(1.35rem, 3.5vw, 3rem);
+  font-weight: 850;
+  letter-spacing: -0.06em;
+  line-height: 1;
+  margin-bottom: 0.65rem;
+}
+
+.podiumPlace strong {
+  font-size: clamp(0.8rem, 1.75vw, 1.3rem);
+  font-weight: 850;
+}
+
+.scoreboardLink {
+  justify-self: end;
+  color: #ffd052;
+}
+
+.section,
+.scoresLayout {
+  padding-block: clamp(3.5rem, 7vw, 7rem);
+}
+
+.section,
+.scoresLayout section {
+  scroll-margin-top: 7rem;
+}
+
+.sectionHeading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1rem 2rem;
+  margin-bottom: clamp(1.5rem, 3vw, 3rem);
+}
+
+.sectionHeading h2,
+.scoresLayout h2 {
+  font-size: clamp(2.25rem, 6vw, 6rem);
+  font-weight: 880;
+  letter-spacing: -0.075em;
+  line-height: 0.95;
+  text-wrap: balance;
+}
+
+.sectionHeading p {
+  max-width: 34ch;
+  line-height: 1.5;
+}
+
+.houseGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+}
+
+.houseCard {
+  display: block;
+  height: 100%;
+  border: 1px solid #1c182136;
+  border-radius: 0.6rem;
+  overflow: hidden;
+  transition:
+    transform 170ms ease,
+    box-shadow 170ms ease;
+}
+
+.houseCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 7px 0 #1c1821;
+}
+
+.stage {
+  aspect-ratio: 1;
+  background: var(--house);
+  color: var(--house-ink);
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.stageFrame {
+  width: 74%;
+  height: 74%;
+  border: 2px solid currentColor;
+  outline: 1px solid currentColor;
+  outline-offset: 5px;
+  border-radius: 50%;
+  opacity: 0.24;
+  transition: transform 170ms ease;
+}
+
+.stage:has(.stageFrame) {
+  background-image: linear-gradient(
+    135deg,
+    transparent 65%,
+    #fff2 65% 70%,
+    transparent 70% 73%,
+    #fff2 73% 78%,
+    transparent 78%
+  );
+}
+
+.houseCard:hover .stageFrame {
+  transform: scale(1.055);
+}
+
+.stage img {
+  object-fit: contain;
+  padding: 10%;
+}
+
+.houseCardBody {
+  padding: clamp(0.6rem, 1.65vw, 1.25rem);
+}
+
+.houseCardTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.3rem;
+}
+
+.houseCardTitle h3 {
+  font-size: clamp(1.05rem, 3vw, 2.125rem);
+  line-height: 1.05;
+  font-weight: 830;
+  letter-spacing: -0.055em;
+}
+
+.houseCardTitle svg {
+  flex: none;
+  width: clamp(0.85rem, 2vw, 1.2rem);
+}
+
+.houseCardBody p {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.houseCouncillor {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.spotlight {
+  z-index: 100;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 0;
+  width: min(50rem, calc(100% - 2rem));
+  max-width: none;
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  overflow: auto;
+  background: #fff8ef;
+  color: #1c1821;
+}
+
+:global([data-slot="dialog-overlay"]):has(+ .spotlight) {
+  z-index: 99;
+}
+
+.spotlightBody {
+  padding: 3.5rem clamp(1rem, 3vw, 2rem) 1.5rem;
+}
+
+.spotlightTitle {
+  color: #1c1821;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 880;
+  letter-spacing: -0.065em;
+  line-height: 1;
+}
+
+.spotlightDescription {
+  margin-top: 0.75rem;
+  color: #1c1821;
+  font-size: 1rem;
+}
+
+.spotlightStats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.65rem;
+  border-block: 1px solid #1c182136;
+  margin-block: 1rem;
+  padding-block: 1rem;
+}
+
+.spotlightStats dd {
+  font-size: 1.75rem;
+  font-weight: 850;
+  line-height: 1.1;
+}
+
+.spotlight button[data-slot="dialog-close"] {
+  position: sticky;
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+  align-self: start;
+  top: 0.5rem;
+  right: auto;
+  z-index: 1;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: 0.5rem 0.5rem 0 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  opacity: 1;
+  background: #1c1821;
+  color: #fff8ef;
+}
+
+.spotlight .stage,
+.spotlightBody {
+  grid-row: 1;
+}
+
+.spotlight .stage {
+  grid-column: 1;
+}
+.spotlightBody {
+  grid-column: 2;
+}
+
+.scoresSection {
+  background: #f7e9da;
+  border-block: 1px solid #1c182136;
+}
+
+.scoresLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2.25rem, 6vw, 6rem);
+}
+
+.scoresLayout h2 {
+  font-size: clamp(2rem, 4.5vw, 4rem);
+}
+
+.sampleNote {
+  margin: 0.6rem 0 1.5rem;
+}
+
+.standings {
+  width: 100%;
+  text-align: left;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.standings :is(th, td) {
+  border-bottom: 1px solid currentColor;
+  padding: 0.6rem 0.45rem;
+}
+
+.standings :is(th, td):last-child {
+  text-align: right;
+}
+
+.standings thead th {
+  font-size: 0.875rem;
+}
+
+.swatch {
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 1px solid currentColor;
+  margin-right: 0.5rem;
+  border-radius: 50%;
+}
+
+.results {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.results > li {
+  padding: clamp(0.9rem, 2vw, 1.35rem);
+  border: 1px solid #1c182136;
+  border-radius: 0.5rem;
+  background: #fff8ef;
+}
+
+.resultTitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem 0.75rem;
+  margin-bottom: 0.6rem;
+}
+
+.resultTitle h3 {
+  font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+  line-height: 1.15;
+  font-weight: 820;
+  letter-spacing: -0.04em;
+}
+
+.resultTitle time,
+.winners {
+  font-size: 0.875rem;
+}
+
+.winners {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.winners > li {
+  font-weight: 750;
+  border-radius: 0.3rem;
+  padding: 0.3rem 0.5rem;
+}
+
+.competition {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 3rem);
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid #1c1821;
+  border-radius: 0.65rem;
+  background: #ffd052;
+}
+
+.competitionMark {
+  display: grid;
+  width: clamp(3.75rem, 9vw, 7rem);
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 50%;
+  background: #1c1821;
+  color: #ffd052;
+}
+
+.competitionMark {
+  position: relative;
+  overflow: hidden;
+}
+.competition + .competition {
+  margin-top: 14px;
+}
+
+.competition h3 {
+  font-size: clamp(1.65rem, 4.8vw, 4rem);
+  line-height: 1;
+  font-weight: 880;
+  letter-spacing: -0.065em;
+  margin-bottom: 0.5rem;
+}
+
+.competition + .textLink {
+  margin-top: 0.65rem;
+}
+
+@media (max-width: 880px) {
+  .heroLayout {
+    gap: 2rem;
+  }
+
+  .houseGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 690px) {
+  .heroLayout,
+  .scoresLayout {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    font-size: clamp(4.25rem, 16vw, 7rem);
+  }
+
+  .competition {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .competitionButton {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+}
+
+@media (max-width: 550px) {
+  .houseGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .spotlight {
+    grid-template-columns: 1fr;
+  }
+
+  .spotlight .stage {
+    width: min(100%, 43dvh, 21rem);
+    justify-self: center;
+  }
+
+  .spotlightBody {
+    grid-column: 1;
+    grid-row: 2;
+    padding: 1.25rem;
+  }
+
+  .spotlight button[data-slot="dialog-close"] {
+    grid-column: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page *,
+  .spotlight {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,4 +1,3 @@
-import { Header } from "@/components/header"
 import { EssentialResources } from "@/components/essential-resources"
 import { ResourceLibrary } from "@/components/resource-library"
 import { ProTips } from "@/components/pro-tips"
@@ -11,7 +10,6 @@ import { AnimatedSection } from "@/components/apple-page-transition"
 export default function ResourcesPage() {
   return (
     <div className="bg-background">
-      <Header />
       
       {/* Page Header */}
       <AnimatedSection delay={0}>
@@ -30,7 +28,7 @@ export default function ResourcesPage() {
         </section>
       </AnimatedSection>
 
-      <main role="main">
+      <div>
         {/* Essential Resources Section */}
         <AnimatedSection delay={0.2}>
           <EssentialResources />
@@ -63,7 +61,7 @@ export default function ResourcesPage() {
         <AnimatedSection delay={0.6}>
           <EmergencyContacts />
         </AnimatedSection>
-      </main>
+      </div>
     </div>
   )
 }
