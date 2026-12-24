@@ -4,29 +4,29 @@ import { useReducedMotion } from "@/lib/use-reduced-motion"
 
 import { useRef, useEffect, useState } from "react"
 import { motion, useScroll, useTransform } from "framer-motion"
-import { Filter, Bookmark, MessageCircle } from "lucide-react"
+import { Icon } from "@iconify/react/offline"
+import funnelSimple from "@iconify-icons/ph/funnel-simple"
+import bookmarkSimple from "@iconify-icons/ph/bookmark-simple"
+import chatCircleDots from "@iconify-icons/ph/chat-circle-dots"
 
 const proTipBlocks = [
   {
     id: "pt-1",
     headline: "Filter fast",
     copy: "Use categories to jump straight to what you need.",
-    icon: Filter,
-    visual: "gradient-1"
+    icon: funnelSimple,
   },
   {
     id: "pt-2", 
     headline: "Save for later",
     copy: "Bookmark pages to keep helpful links one tap away.",
-    icon: Bookmark,
-    visual: "gradient-2"
+    icon: bookmarkSimple,
   },
   {
     id: "pt-3",
     headline: "Ask the Concierge",
     copy: "Try the chatbot for quick answers and directions.",
-    icon: MessageCircle,
-    visual: "gradient-3"
+    icon: chatCircleDots,
   }
 ]
 
@@ -97,7 +97,7 @@ export function ProTips() {
             <div className="space-y-4">
               <h2 
                 id="pro-tips-title"
-                className="text-3xl md:text-4xl font-bold text-foreground"
+                className="text-3xl md:text-4xl font-semibold tracking-tight text-foreground"
               >
                 Make the most of your resources
               </h2>
@@ -108,22 +108,21 @@ export function ProTips() {
 
             <div className="space-y-8">
               {proTipBlocks.map((block, index) => {
-                const IconComponent = block.icon
                 const opacity = shouldAnimate ? opacityTransforms[index] : undefined
                 
                 return (
                   <motion.div
                     key={block.id}
                     style={{ opacity }}
-                    className={`space-y-4 p-6 rounded-2xl transition-all duration-500 ${
+                    className={`space-y-4 p-6 rounded-md transition-colors duration-500 ${
                       shouldAnimate && activeIndex === index
-                        ? "bg-primary/5 border-2 border-primary/20"
-                        : "bg-muted/20 border-2 border-transparent"
+                        ? "bg-muted border-2 border-border"
+                        : "border-2 border-transparent"
                     }`}
                   >
                     <div className="flex items-center gap-4">
-                      <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center">
-                        <IconComponent className="h-6 w-6 text-primary" />
+                      <div className="w-12 h-12 bg-muted rounded-md shrink-0 flex items-center justify-center">
+                        <Icon icon={block.icon} className="h-6 w-6 text-foreground" aria-hidden="true" />
                       </div>
                       <div className="space-y-1">
                         <motion.h3 
@@ -160,7 +159,7 @@ export function ProTips() {
                   key={activeIndex}
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="font-mono text-lg font-bold text-primary"
+                  className="tabular-nums text-lg font-semibold text-primary"
                 >
                   {String(activeIndex + 1).padStart(2, "0")}
                 </motion.span>
@@ -170,7 +169,7 @@ export function ProTips() {
           </div>
 
           {/* Visual Side */}
-          <div className="relative h-96 lg:h-[500px] overflow-hidden rounded-3xl">
+          <div className="relative h-96 lg:h-[500px] overflow-hidden rounded-md border bg-muted" aria-hidden="true">
             <motion.div
               style={{ y: visualParallax }}
               className="absolute inset-0"
@@ -181,13 +180,7 @@ export function ProTips() {
                 return (
                   <motion.div
                     key={block.id}
-                    className={`absolute inset-0 rounded-3xl transition-opacity duration-500 ${
-                      block.visual === "gradient-1" 
-                        ? "bg-gradient-to-br from-blue-500/20 to-purple-600/20"
-                        : block.visual === "gradient-2"
-                        ? "bg-gradient-to-br from-green-500/20 to-teal-600/20"  
-                        : "bg-gradient-to-br from-orange-500/20 to-red-600/20"
-                    }`}
+                    className="absolute inset-0 transition-opacity duration-500"
                     style={{
                       opacity: shouldAnimate ? (isActive ? 1 : 0) : index === 0 ? 1 : 0
                     }}
@@ -203,37 +196,12 @@ export function ProTips() {
                           repeat: Infinity, 
                           repeatType: "reverse" 
                         }}
-                        className="w-32 h-32 bg-white/20 backdrop-blur-sm rounded-3xl flex items-center justify-center"
+                        className="w-32 h-32 bg-background border border-border rounded-md flex items-center justify-center"
                       >
-                        <block.icon className="h-16 w-16 text-white" />
+                        <Icon icon={block.icon} className="h-16 w-16 text-primary" aria-hidden="true" />
                       </motion.div>
                     </div>
 
-                    {/* Floating elements for visual interest */}
-                    <motion.div
-                      animate={shouldAnimate ? {
-                        y: [-10, 10, -10],
-                        x: [-5, 5, -5]
-                      } : {}}
-                      transition={{ 
-                        duration: 4, 
-                        repeat: Infinity, 
-                        repeatType: "reverse" 
-                      }}
-                      className="absolute top-16 right-16 w-16 h-16 bg-white/10 rounded-2xl"
-                    />
-                    <motion.div
-                      animate={shouldAnimate ? {
-                        y: [10, -10, 10],
-                        x: [5, -5, 5]
-                      } : {}}
-                      transition={{ 
-                        duration: 3, 
-                        repeat: Infinity, 
-                        repeatType: "reverse" 
-                      }}
-                      className="absolute bottom-16 left-16 w-12 h-12 bg-white/10 rounded-xl"
-                    />
                   </motion.div>
                 )
               })}

@@ -1,4 +1,15 @@
-export const news = [
+type NewsStory = {
+  id: string
+  title: string
+  category: string
+  summary: string
+  body: string
+  href: string
+  action: string
+  published?: string // YYYY-MM-DD when a publication date is known.
+}
+
+export const news: readonly NewsStory[] = [
   {
     id: "house-games",
     title: "Get to know House Games",
@@ -26,4 +37,4 @@ export const news = [
     href: "/abstentions",
     action: "Visit Abstentions",
   },
-] as const
+]

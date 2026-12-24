@@ -14,12 +14,14 @@ export function EventsGallery() {
   return (
     <section className={styles.gallery} aria-labelledby="past-events">
       <div className="wrap">
-        <h2 id="past-events">Past event highlights</h2>
-        <p>Illustrative photos of the kinds of events that bring residents together.</p>
+        <h2 id="past-events">Around residence</h2>
+        <p>Sample photos of activities on the calendar.</p>
         <div className={styles.galleryGrid}>
           {highlights.map(({ photo, title, alt }) => (
             <figure key={photo}>
-              <Image src={eventImage(photo)} alt={alt} fill sizes="(max-width: 600px) 95vw, 55vw" />
+              <div className={styles.galleryPhoto}>
+                <Image src={eventImage(photo)} alt={alt} fill sizes="(max-width: 520px) 90vw, 30vw" />
+              </div>
               <figcaption>{title}</figcaption>
             </figure>
           ))}

@@ -2,7 +2,9 @@
 
 import { useRef, useState, useEffect } from "react"
 import Link from "next/link"
-import { ArrowUp, MessageCircle } from "lucide-react"
+import sendIcon from "@iconify-icons/ph/arrow-up"
+import chatIcon from "@iconify-icons/ph/chat-circle-dots"
+import { PhosphorIcon } from "@/components/phosphor-icon"
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
 import { answers } from "@/lib/chat/faq"
@@ -26,9 +28,8 @@ export function SimpleFabChat() {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger className="concierge" aria-label="Open RRRA Concierge">
-        <MessageCircle size={25} />
-        <span>RRRA Concierge</span>
+      <DialogTrigger className="concierge" aria-label="Open RRRA Concierge" title="RRRA Concierge">
+        <PhosphorIcon icon={chatIcon} size={23} />
       </DialogTrigger>
       <DialogContent
         className="chat-panel translate-x-0 translate-y-0"
@@ -40,7 +41,7 @@ export function SimpleFabChat() {
       >
         <DialogTitle>RRRA Concierge</DialogTitle>
         <div className="chat-scroll" ref={history} tabIndex={0} aria-label="Conversation">
-          <p>What do you need help with?</p>
+          <p>Choose a topic or ask about residence.</p>
           <div className="prompts">
             {Object.values(answers)
               .filter(([label]) => label)
@@ -78,7 +79,7 @@ export function SimpleFabChat() {
             onChange={(e) => setDraft(e.target.value)}
           />
           <button type="submit" aria-label="Send message" disabled={!draft.trim()}>
-            <ArrowUp />
+            <PhosphorIcon icon={sendIcon} size={20} />
           </button>
         </form>
       </DialogContent>

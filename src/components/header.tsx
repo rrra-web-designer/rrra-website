@@ -3,7 +3,12 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useEffect, useState } from "react"
-import { ArrowRight, ChevronDown, Megaphone, Menu, Search, X } from "lucide-react"
+import caretDown from "@iconify-icons/ph/caret-down"
+import menuIcon from "@iconify-icons/ph/list"
+import searchIcon from "@iconify-icons/ph/magnifying-glass"
+import closeIcon from "@iconify-icons/ph/x"
+
+import { PhosphorIcon } from "@/components/phosphor-icon"
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "./ui/sheet"
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "./ui/dialog"
 import { Input } from "./ui/input"
@@ -28,16 +33,15 @@ function Announcements() {
   return (
     <aside className="notice" aria-label="Announcements">
       <div className="wrap notice-line">
-        <Megaphone size={18} aria-hidden />
         <Link href="/#get-involved">
-          Join the 2026/27 volunteer team <ArrowRight size={16} />
+          Join the 2026/27 volunteer team
         </Link>
         <button
           aria-label="More announcements"
           aria-expanded={expanded}
           onClick={() => setExpanded(!expanded)}
         >
-          <ChevronDown size={17} />
+          <PhosphorIcon icon={caretDown} size={15} />
         </button>
         <button
           className="dismiss"
@@ -51,12 +55,12 @@ function Announcements() {
             }
           }}
         >
-          <X size={18} />
+          <PhosphorIcon icon={closeIcon} size={17} />
         </button>
       </div>
       {expanded && (
         <Link className="extra-notice" href="/governance#elections">
-          Explore council nominations and elections <ArrowRight size={16} />
+          Council nominations and elections
         </Link>
       )}
     </aside>
@@ -99,7 +103,7 @@ function SiteSearch() {
       }}
     >
       <DialogTrigger className="icon-action" aria-label="Search RRRA">
-        <Search size={22} />
+        <PhosphorIcon icon={searchIcon} size={22} />
       </DialogTrigger>
       <DialogContent aria-describedby={undefined} className="max-h-[85dvh] overflow-auto">
         <DialogTitle>Search RRRA</DialogTitle>
@@ -116,7 +120,6 @@ function SiteSearch() {
           {matches.map(({ label, href }) => (
             <Link href={href} key={href} onClick={() => setOpen(false)}>
               {label}
-              <ArrowRight size={17} />
             </Link>
           ))}
           {!matches.length && <p role="status">No results. Try a house name or event category.</p>}
@@ -144,19 +147,20 @@ export function Header() {
       <Announcements />
       <header className="masthead">
         <div className="wrap mast-inner">
-          <Link href="/" className="wordmark" aria-label="RRRA home">
+          <Link href="/" className="wordmark">
             <span className="rrra-mark">RRRA</span>
             <span>
               Rideau River
               <br />
               Residence Association
             </span>
+            <span className="sr-only">home</span>
           </Link>
           <nav aria-label="Main">{links}</nav>
           <SiteSearch />
           <Sheet open={menu} onOpenChange={setMenu}>
             <SheetTrigger aria-label="Open menu" className="mobile-menu icon-action">
-              <Menu />
+              <PhosphorIcon icon={menuIcon} size={24} />
             </SheetTrigger>
             <SheetContent aria-describedby={undefined} className="p-6 overflow-auto">
               <SheetTitle>RRRA</SheetTitle>

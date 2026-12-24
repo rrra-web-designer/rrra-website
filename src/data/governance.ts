@@ -1,6 +1,6 @@
 export const governanceLinks: [string, string][] = [
-  ["next-meeting", "Next meeting"],
   ["councillors", "Councillors"],
+  ["next-meeting", "Next meeting"],
   ["minutes", "Minutes"],
   ["advocacy", "Advocacy"],
   ["scholarship", "Scholarship"],

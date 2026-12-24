@@ -1,20 +1,17 @@
 "use client"
 
-import {
-  ArrowUpRight,
-  CalendarDays,
-  ChevronLeft,
-  ChevronRight,
-  Clock3,
-  LayoutGrid,
-  List,
-  MapPin,
-} from "lucide-react"
+import calendar from "@iconify-icons/ph/calendar-dots"
+import previous from "@iconify-icons/ph/caret-left"
+import next from "@iconify-icons/ph/caret-right"
+import clock from "@iconify-icons/ph/clock"
+import grid from "@iconify-icons/ph/squares-four"
+import list from "@iconify-icons/ph/list-bullets"
+import pin from "@iconify-icons/ph/map-pin"
 import Image from "next/image"
 import { useRef, useState } from "react"
 
 import { EventCard } from "@/components/event-card"
-import { Badge } from "@/components/ui/badge"
+import { PhosphorIcon } from "@/components/phosphor-icon"
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog"
 import { eventImage } from "@/data/assets"
 import { eventCategories, events, formatEventDate, type ResidenceEvent } from "@/data/events"
@@ -26,9 +23,9 @@ type View = "Grid" | "List" | "Month"
 
 const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
 const views = [
-  { label: "Grid", Icon: LayoutGrid },
-  { label: "List", Icon: List },
-  { label: "Month", Icon: CalendarDays },
+  { label: "List", icon: list },
+  { label: "Grid", icon: grid },
+  { label: "Month", icon: calendar },
 ] as const
 
 function matchesCategory(event: ResidenceEvent, category: Category) {
@@ -66,10 +63,10 @@ function EventMonth({
         <h3 aria-live="polite">{monthLabel}</h3>
         <div className={styles.controls} aria-label="Choose month" role="group">
           <button type="button" aria-label="Previous month" onClick={() => changeMonth(-1)}>
-            <ChevronLeft aria-hidden="true" />
+            <PhosphorIcon icon={previous} />
           </button>
           <button type="button" aria-label="Next month" onClick={() => changeMonth(1)}>
-            <ChevronRight aria-hidden="true" />
+            <PhosphorIcon icon={next} />
           </button>
         </div>
       </div>
@@ -127,7 +124,6 @@ function EventMonth({
                   {formatEventDate(event.date, { month: "short", day: "numeric" })}
                 </time>
                 <span>{event.title}</span>
-                <ArrowUpRight size={18} aria-hidden="true" />
               </button>
             </li>
           ))}
@@ -151,7 +147,7 @@ export function EventBrowser({
   today: string
 }) {
   const [category, setCategory] = useState(initialCategory)
-  const [view, setView] = useState<View>("Grid")
+  const [view, setView] = useState<View>("List")
   const [selected, setSelected] = useState(initialEvent)
   const [detailOpen, setDetailOpen] = useState(Boolean(initialEvent))
   const firstDate =
@@ -162,6 +158,8 @@ export function EventBrowser({
   const filtered = events.filter((event) => matchesCategory(event, category))
   const upcoming = filtered.filter((event) => event.date >= today)
   const past = filtered.filter((event) => event.date < today).reverse()
+  const layout = view === "Grid" ? "grid" : "row"
+  const results = view === "Grid" ? styles.eventGrid : styles.eventRows
 
   function selectEvent(event: ResidenceEvent) {
     origin.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
@@ -174,9 +172,9 @@ export function EventBrowser({
       <h2 id="event-calendar-title" tabIndex={-1} ref={heading}>
         Event calendar
       </h2>
-      <p className={styles.sampleNote}>Sample events and dates. Contact RRRA for current programming.</p>
+      <p className={styles.sampleNote}>Sample schedule. Confirm dates with RRRA.</p>
       <div className={styles.toolbar}>
-        <div className={styles.controls} role="group" aria-label="Filter events by category">
+        <div className={`${styles.controls} ${styles.filters}`} role="group" aria-label="Filter events by category">
           {eventCategories.map((item) => (
             <button
               key={item}
@@ -189,33 +187,33 @@ export function EventBrowser({
           ))}
         </div>
         <div className={styles.controls} role="group" aria-label="Calendar view">
-          {views.map(({ label, Icon }) => (
+          {views.map(({ label, icon }) => (
             <button key={label} type="button" aria-pressed={view === label} onClick={() => setView(label)}>
-              <Icon size={16} aria-hidden="true" /> {label}
+              <PhosphorIcon icon={icon} size={17} /> {label}
             </button>
           ))}
         </div>
       </div>
       {view !== "Month" ? (
-        <div className={view === "List" ? styles.list : undefined}>
+        <div>
           <p role="status" className={styles.resultCount}>
             {upcoming.length
               ? `${upcoming.length} upcoming sample ${upcoming.length === 1 ? "event" : "events"}`
               : "No upcoming sample events for this filter."}
           </p>
           {upcoming.length > 0 && (
-            <div className={styles.eventGrid}>
+            <div className={results}>
               {upcoming.map((event) => (
-                <EventCard key={event.id} event={event} onOpen={() => selectEvent(event)} />
+                <EventCard key={event.id} event={event} onOpen={() => selectEvent(event)} layout={layout} />
               ))}
             </div>
           )}
           {past.length > 0 && (
             <details className={styles.pastEvents}>
               <summary>Past sample events ({past.length})</summary>
-              <div className={styles.eventGrid}>
+              <div className={results}>
                 {past.map((event) => (
-                  <EventCard key={event.id} event={event} onOpen={() => selectEvent(event)} />
+                  <EventCard key={event.id} event={event} onOpen={() => selectEvent(event)} layout={layout} />
                 ))}
               </div>
             </details>
@@ -260,28 +258,27 @@ export function EventBrowser({
                   sizes="(max-width: 600px) 90vw, 510px"
                 />
               </div>
-              <div className={styles.detailBody} data-category={selected.category}>
-                <Badge className={styles.category}>{selected.category} · Sample event</Badge>
+              <div className={styles.detailBody}>
+                <span className={styles.detailCategory}>{selected.category} · Sample event</span>
                 <DialogTitle>{selected.title}</DialogTitle>
                 <DialogDescription>{selected.description}</DialogDescription>
                 <div className={styles.detailMeta}>
                   <span>
-                    <CalendarDays aria-hidden="true" />{" "}
+                    <PhosphorIcon icon={calendar} size={19} />
                     <time dateTime={selected.date}>{formatEventDate(selected.date)}</time>
                   </span>
                   <span>
-                    <Clock3 aria-hidden="true" /> {selected.time}
+                    <PhosphorIcon icon={clock} size={19} /> {selected.time}
                   </span>
                   <span>
-                    <MapPin aria-hidden="true" /> {selected.location}
+                    <PhosphorIcon icon={pin} size={19} /> {selected.location}
                   </span>
                 </div>
                 <a
                   className={styles.registration}
                   href={`mailto:info@rrra.ca?subject=${encodeURIComponent(`Programming inquiry: ${selected.title}`)}`}
                 >
-                  {selected.date < today ? "Ask about this event" : "Ask about registration"}{" "}
-                  <ArrowUpRight size={17} aria-hidden="true" />
+                  {selected.date < today ? "Ask about this event" : "Ask about registration"}
                 </a>
               </div>
             </>

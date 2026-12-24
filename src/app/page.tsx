@@ -1,22 +1,16 @@
 import Image from "next/image"
 import Link from "next/link"
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Instagram,
-  Trophy,
-  Star,
-  HandHeart,
-  Newspaper,
-  Camera,
-  CalendarDays,
-} from "lucide-react"
+import { ArrowRight } from "lucide-react"
+import instagramIcon from "@iconify-icons/ph/instagram-logo"
+import newsletterIcon from "@iconify-icons/ph/newspaper-clipping"
+import volunteeringIcon from "@iconify-icons/ph/hand-heart"
+
 import { OfficeStatus } from "@/components/office-status"
 import { QuickAccessGrid } from "@/components/quick-access-grid"
-import { Standings } from "@/components/standings"
+import { HouseSlider } from "@/components/house-slider"
 import { ComingUp } from "@/components/event-card"
 import { MediaFrame } from "@/components/media-frame"
-import { houseDirectory, standingsDate } from "@/data/houses"
+import { PhosphorIcon } from "@/components/phosphor-icon"
 import { news } from "@/data/news"
 import { volunteer, instagram } from "@/data/rrra"
 import { eventImage } from "@/data/assets"
@@ -84,122 +78,91 @@ function Hero() {
 const roles = [
   {
     name: "Programming Assistant",
-    icon: CalendarDays,
     href: "mailto:info@rrra.ca?subject=Programming%20Assistant%20opportunities",
   },
   {
     name: "Media Assistant",
-    icon: Camera,
     href: "mailto:info@rrra.ca?subject=Media%20Assistant%20opportunities",
   },
-  { name: "2026/27 volunteer team", icon: HandHeart, href: volunteer },
-]
+  { name: "2026/27 volunteer team", href: volunteer },
+] as const
 
 export default function Home() {
+  const socialSlots = [1, 2, 3, 4].map((n) => `instagram-${n}`).filter((slot) => media(slot))
+  const newsletterCover = media("news-cover-2026")
+
   return (
     <div className={styles.home}>
       <Hero />
       <QuickAccessGrid />
-      <section className={`wrap ${styles.upcoming}`}>
+      <section className={`wrap ${styles.upcoming}`} aria-labelledby="home-events">
         <div className={styles.heading}>
-          <h2>Coming up</h2>
-          <Link href="/programming">
-            All events <ArrowRight size={19} />
-          </Link>
+          <h2 id="home-events">Coming up</h2>
+          <Link href="/programming">All events</Link>
         </div>
         <ComingUp />
       </section>
-      <section className={styles.games}>
-        <div className={`wrap ${styles.gameGrid}`}>
-          <div>
-            <div className={styles.gamesLabel}>
-              <Trophy size={22} /> House Games
-            </div>
-            <h2>
-              Twelve houses,
-              <br />
-              one neighbourhood.
-            </h2>
-            <div className={styles.houseLinks}>
-              {houseDirectory.map((house) => (
-                <Link
-                  key={house.slug}
-                  href={"/houses?house=" + house.slug}
-                  style={{ backgroundColor: house.color, color: house.ink }}
-                >
-                  {house.name}
-                </Link>
-              ))}
-            </div>
-            <Link className={styles.cta} href="/houses">
-              Explore House Games <ArrowRight size={19} />
-            </Link>
-          </div>
-          <div className={styles.leaders}>
-            <h3>Top five</h3>
-            <p>Sample standings · {standingsDate.label}</p>
-            <Standings limit={5} />
-            <Link href="/houses#standings">
-              Full standings <ArrowRight size={18} />
-            </Link>
-          </div>
-        </div>
-      </section>
-      <section className={`wrap ${styles.updates}`}>
+      <HouseSlider home />
+      <section className={`wrap ${styles.updates}`} aria-labelledby="home-news">
         <div>
           <div className={styles.heading}>
-            <h2>Community updates</h2>
+            <h2 id="home-news">Residence news</h2>
+            <Link href="/news">All news</Link>
           </div>
-          {news.map((item) => (
-            <Link className={styles.story} href={"/news?article=" + item.id + "#article"} key={item.id}>
-              {item.title} <ArrowUpRight />
-            </Link>
-          ))}
-        </div>
-        <Link href="/news#archive" className={styles.cover}>
-          <MediaFrame slot="news-cover-2026" className={styles.coverMedia} alt="RRRA newsletter cover" />
-          <Newspaper size={50} />
-          <span>
-            Newsletter archive <ArrowRight />
-          </span>
-        </Link>
-      </section>
-      <section className={`wrap ${styles.social}`}>
-        <div className={styles.heading}>
-          <h2>Life in residence</h2>
-          <a href={instagram}>
-            <Instagram size={19} /> @rrra.cu
-          </a>
-        </div>
-        <div className={styles.strip}>
-          {[1, 2, 3, 4].map((n) => (
-            <a key={n} href={instagram} aria-label="View RRRA on Instagram">
-              <MediaFrame
-                slot={"instagram-" + n}
-                className={styles.socialMedia}
-                alt="From RRRA on Instagram"
-              />
-              {n === 3 ? <Star /> : <Instagram />}
-            </a>
-          ))}
-        </div>
-      </section>
-      <section className={styles.roles} id="get-involved">
-        <div className="wrap">
-          <h2>Get involved</h2>
-          <div className={styles.roleList}>
-            {roles.map(({ name, href, icon: Icon }) => (
-              <a key={name} href={href}>
-                <Icon size={32} />
-                <strong>{name}</strong>
-                <span>
-                  {href === volunteer ? "Volunteer application" : "Ask about openings"}{" "}
-                  <ArrowUpRight size={18} />
-                </span>
-              </a>
+          <ul className={styles.stories}>
+            {news.map((item) => (
+              <li key={item.id}>
+                <Link href={`/news?article=${item.id}#article`}>{item.title}</Link>
+                <p>{item.summary}</p>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
+        <div className={styles.follow}>
+          {newsletterCover && (
+            <Link href="/news#archive" className={styles.cover} aria-label="Newsletter archive">
+              <Image src={newsletterCover} alt="RRRA newsletter cover" fill sizes="(max-width: 700px) 92vw, 32vw" />
+            </Link>
+          )}
+          <h3>Follow RRRA</h3>
+          <ul>
+            <li>
+              <Link href="/news#archive">
+                <PhosphorIcon icon={newsletterIcon} /> Newsletter archive
+              </Link>
+            </li>
+            <li>
+              <a href={instagram}>
+                <PhosphorIcon icon={instagramIcon} /> @rrra.cu on Instagram
+              </a>
+            </li>
+          </ul>
+          {socialSlots.length > 0 && (
+            <div className={styles.socialPhotos}>
+              {socialSlots.map((slot) => (
+                <a key={slot} href={instagram} aria-label="View RRRA on Instagram">
+                  <MediaFrame slot={slot} className={styles.socialMedia} alt="From RRRA on Instagram" />
+                </a>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+      <section className={`wrap ${styles.roles}`} id="get-involved" aria-labelledby="home-involvement">
+        <div>
+          <PhosphorIcon icon={volunteeringIcon} size={25} />
+          <h2 id="home-involvement">Get involved</h2>
+        </div>
+        <ul className={styles.roleList}>
+          {roles.map(({ name, href }) => (
+            <li key={name}>
+              <a href={href}>
+                <span>{name}</span>
+                <span>{href === volunteer ? "Apply" : "Ask about openings"}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </section>
     </div>
   )

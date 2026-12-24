@@ -1,11 +1,8 @@
-import { ArrowDown } from "lucide-react"
 import type { Metadata } from "next"
-import Image from "next/image"
 
 import { EventBrowser } from "@/components/event-browser"
 import { EventsGallery } from "@/components/events-gallery"
 import styles from "@/components/events.module.css"
-import { eventImage } from "@/data/assets"
 import { eventCategories, events, residenceDate } from "@/data/events"
 
 export const metadata: Metadata = {
@@ -22,32 +19,9 @@ export default async function ProgrammingPage({ searchParams }: { searchParams: 
 
   return (
     <div className={styles.page}>
-      <section className={styles.hero}>
-        <div className={`wrap ${styles.heroInner}`}>
-          <div className={styles.heroCopy}>
-            <p className={styles.kicker}>RRRA Programming</p>
-            <h1>
-              See you
-              <br /> <span>out there.</span>
-            </h1>
-            <p className={styles.heroIntro}>
-              A study break, a game night, a chance to meet your neighbours. Find your next reason to get out
-              of your room.
-            </p>
-            <a className={styles.heroLink} href="#calendar">
-              Explore the calendar <ArrowDown size={18} aria-hidden="true" />
-            </a>
-          </div>
-          <div className={styles.heroPrint}>
-            <Image
-              src={eventImage(8)}
-              alt="Friends laugh together at an outdoor picnic"
-              fill
-              sizes="(max-width: 700px) 90vw, 50vw"
-              priority
-            />
-          </div>
-        </div>
+      <section className={`wrap ${styles.intro}`} aria-labelledby="programming-title">
+        <h1 id="programming-title">Residence events</h1>
+        <p>Find RRRA events, from study sessions and games nights to House Games.</p>
       </section>
       <EventBrowser
         key={`${category}:${event?.id ?? ""}`}

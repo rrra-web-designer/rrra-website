@@ -79,7 +79,7 @@ export function FAQSection() {
           <motion.h2 
             id="faq-title"
             variants={itemVariants}
-            className="text-3xl md:text-4xl font-bold text-foreground"
+            className="text-3xl md:text-4xl font-semibold tracking-tight text-foreground"
           >
             Frequently Asked Questions
           </motion.h2>
@@ -104,7 +104,7 @@ export function FAQSection() {
               <AccordionItem
                 key={index}
                 value={`item-${index}`}
-                className="border-2 border-muted/30 rounded-2xl px-6 hover:border-primary/30 transition-colors duration-300"
+                className="border border-border last:border-b rounded-md px-6 hover:border-primary transition-colors"
               >
                 <AccordionTrigger 
                   className="text-left hover:no-underline py-6 text-foreground font-medium hover:text-primary transition-colors duration-300"
@@ -127,7 +127,7 @@ export function FAQSection() {
           variants={itemVariants}
           className="text-center pt-8"
         >
-          <div className="bg-muted/20 rounded-2xl p-8 max-w-2xl mx-auto">
+          <div className="bg-muted rounded-md p-8 max-w-2xl mx-auto">
             <h3 className="text-xl font-semibold text-foreground mb-3">
               Still have questions?
             </h3>
@@ -137,13 +137,13 @@ export function FAQSection() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a
                 href="mailto:info@rrra.ca"
-                className="inline-flex items-center justify-center px-6 py-3 bg-primary text-primary-foreground rounded-xl font-medium hover:bg-primary/90 transition-colors duration-300 focus:outline-2 focus:outline-offset-2 focus:outline-primary"
+                className="inline-flex items-center justify-center px-6 py-3 bg-primary text-primary-foreground rounded-md font-medium hover:bg-primary/90 transition-colors focus:outline-2 focus:outline-offset-2 focus:outline-primary"
               >
                 Contact Support
               </a>
               <a
                 href="tel:+16135204444"
-                className="inline-flex items-center justify-center px-6 py-3 border-2 border-primary text-primary rounded-xl font-medium hover:bg-primary/10 transition-colors duration-300 focus:outline-2 focus:outline-offset-2 focus:outline-primary"
+                className="inline-flex items-center justify-center px-6 py-3 border-2 border-primary text-primary rounded-md font-medium hover:bg-primary/10 transition-colors focus:outline-2 focus:outline-offset-2 focus:outline-primary"
               >
                 Call Emergency Line
               </a>

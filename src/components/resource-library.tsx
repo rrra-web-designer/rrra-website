@@ -4,7 +4,11 @@ import { useReducedMotion } from "@/lib/use-reduced-motion"
 
 import { useState, useEffect, useCallback, useRef } from "react"
 import { motion, AnimatePresence } from "framer-motion"
-import { ChevronLeft, ChevronRight, ExternalLink } from "lucide-react"
+import { Icon } from "@iconify/react/offline"
+import caretLeft from "@iconify-icons/ph/caret-left"
+import caretRight from "@iconify-icons/ph/caret-right"
+import bookOpen from "@iconify-icons/ph/book-open"
+import arrowUpRight from "@iconify-icons/ph/arrow-up-right"
 import { Card, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { AspectRatio } from "@/components/ui/aspect-ratio"
@@ -87,7 +91,7 @@ export function ResourceLibrary() {
         <div className="text-center space-y-4">
           <h2 
             id="resource-library-title"
-            className="text-3xl md:text-4xl font-bold text-foreground"
+            className="text-3xl md:text-4xl font-semibold tracking-tight text-foreground"
           >
             Resource Library
           </h2>
@@ -112,7 +116,7 @@ export function ResourceLibrary() {
               className="flex items-center gap-2 hover:bg-primary/10"
               aria-label="Previous resources"
             >
-              <ChevronLeft className="h-4 w-4" />
+              <Icon icon={caretLeft} className="h-4 w-4" aria-hidden="true" />
               Previous
             </Button>
 
@@ -140,7 +144,7 @@ export function ResourceLibrary() {
               aria-label="Next resources"
             >
               Next
-              <ChevronRight className="h-4 w-4" />
+              <Icon icon={caretRight} className="h-4 w-4" aria-hidden="true" />
             </Button>
           </div>
 
@@ -168,14 +172,14 @@ export function ResourceLibrary() {
                     role="article"
                     aria-label={`Resource: ${resource.title}`}
                   >
-                    <Card className="group h-full border-2 hover:border-primary/30 transition-all duration-300 shadow-md hover:shadow-lg">
+                    <Card className="h-full rounded-md border hover:border-primary transition-colors shadow-none">
                       <CardContent className="p-0">
-                        <div className="relative overflow-hidden rounded-t-lg">
+                        <div className="relative overflow-hidden">
                           <AspectRatio ratio={16/9}>
-                            <div className="w-full h-full bg-gradient-to-br from-primary/10 to-primary/20 flex items-center justify-center">
+                            <div className="w-full h-full bg-muted flex items-center justify-center">
                               <div className="text-center p-6">
-                                <div className="w-16 h-16 mx-auto mb-4 bg-primary/20 rounded-2xl flex items-center justify-center">
-                                  <ExternalLink className="h-8 w-8 text-primary" />
+                                <div className="w-16 h-16 mx-auto mb-4 bg-background border border-border rounded-md flex items-center justify-center">
+                                  <Icon icon={bookOpen} className="h-8 w-8 text-foreground" aria-hidden="true" />
                                 </div>
                                 <h3 className="text-lg font-semibold text-foreground mb-2 line-clamp-2">
                                   {resource.title}
@@ -193,15 +197,15 @@ export function ResourceLibrary() {
                           <Button
                             asChild
                             variant="outline"
-                            className="w-full group-hover:bg-primary group-hover:text-primary-foreground transition-colors duration-300"
+                            className="w-full shadow-none transition-colors"
                           >
                             <a 
                               href={resource.href}
                               target="_blank"
                               rel="noopener noreferrer"
-                              aria-label={`Open ${resource.title} - ${resource.summary}`}
+                              aria-label={`View Resource: ${resource.title}`}
                             >
-                              <ExternalLink className="h-4 w-4 mr-2" />
+                              <Icon icon={arrowUpRight} className="h-4 w-4 mr-2" aria-hidden="true" />
                               View Resource
                             </a>
                           </Button>

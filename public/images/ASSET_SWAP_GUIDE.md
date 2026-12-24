@@ -4,7 +4,7 @@ Start in `public/images/`. Copy the approved file to the folder below using the 
 
 ## House mascots and councillor portraits
 
-Use a square, transparent PNG for the mascot, ideally 1,000 × 1,000 pixels. A trusted self-contained SVG with the same name also works. PNG takes priority. The entire mascot fits inside its stage. Use a landscape 4∶3 photograph with the councillor near the centre.
+Use a square, transparent PNG for the optional mascot in a house’s details, ideally 1,000 × 1,000 pixels. A trusted self-contained SVG with the same name also works. PNG takes priority. The scoreboard uses the house’s initials and colour on its fabric pennant. Use a landscape 4∶3 photograph with the councillor near the centre.
 
 | House | Mascot in `houses/` | Portrait in `campus/` |
 | --- | --- | --- |
@@ -23,7 +23,7 @@ Use a square, transparent PNG for the mascot, ideally 1,000 × 1,000 pixels. A t
 
 ## Campus and social photography
 
-Choose JPG, WebP or PNG in that order of preference. A missing photo leaves its coloured frame in place. The first two homepage prints feature local event photos until you supply dedicated images. The back print is partly hidden by the other two.
+Choose JPG, WebP or PNG in that order of preference. Outside the hero, optional photos appear only when their files are present. The hero uses `events/event-10.jpg` for the larger print and `events/event-1.jpg` for the smaller one unless you supply the corresponding hero files. Replacing either event photo also changes the hero when it uses that file. The back print keeps its current paper layer when its file is absent.
 
 | Folder | Filenames | Suggested crop |
 | --- | --- | --- |

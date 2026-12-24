@@ -1,66 +1,60 @@
-import { ArrowUpRight, Clock3, MapPin } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
+import clock from "@iconify-icons/ph/clock"
+import mapPin from "@iconify-icons/ph/map-pin"
 
-import { Badge } from "@/components/ui/badge"
-import { Card } from "@/components/ui/card"
+import { PhosphorIcon } from "@/components/phosphor-icon"
 import { eventImage } from "@/data/assets"
 import { events, formatEventDate, residenceDate, type ResidenceEvent } from "@/data/events"
 
 import styles from "./events.module.css"
 
-export function EventCard({ event, onOpen }: { event: ResidenceEvent; onOpen?: () => void }) {
-  const details = (
-    <>
-      Event details <ArrowUpRight size={17} aria-hidden="true" />
-    </>
-  )
+export function EventCard({
+  event,
+  onOpen,
+  layout = "grid",
+}: {
+  event: ResidenceEvent
+  onOpen?: () => void
+  layout?: "grid" | "row"
+}) {
+  const label = `Event details for ${event.title}`
 
   return (
-    <Card className={styles.card} data-category={event.category} data-slot="event-card">
-      <div className={styles.cardMedia}>
-        <Image
-          src={eventImage(event.photo)}
-          alt={event.alt}
-          fill
-          sizes="(max-width: 600px) 95vw, (max-width: 900px) 46vw, 400px"
-        />
-        <time className={styles.dateStamp} dateTime={event.date}>
-          <span>{formatEventDate(event.date, { month: "short" })}</span>
-          <strong>{formatEventDate(event.date, { day: "numeric" })}</strong>
-        </time>
-      </div>
-      <div className={styles.cardBody}>
-        <Badge className={styles.category}>{event.category}</Badge>
-        <h3>{event.title}</h3>
-        <div className={styles.cardMeta}>
-          <span>
-            <Clock3 aria-hidden="true" /> {event.time}
-          </span>
-          <span>
-            <MapPin aria-hidden="true" /> {event.location}
-          </span>
+    <article className={styles.card} data-layout={layout} data-category={event.category} data-slot="event-card">
+      {layout === "grid" && (
+        <div className={styles.cardMedia}>
+          <Image
+            src={eventImage(event.photo)}
+            alt={event.alt}
+            fill
+            sizes="(max-width: 520px) 90vw, (max-width: 840px) 45vw, 400px"
+          />
         </div>
-        {onOpen ? (
-          <button
-            type="button"
-            className={styles.cardLink}
-            onClick={onOpen}
-            aria-label={`Event details for ${event.title}`}
-          >
-            {details}
-          </button>
-        ) : (
-          <Link
-            className={styles.cardLink}
-            href={`/programming?event=${event.id}`}
-            aria-label={`Event details for ${event.title}`}
-          >
-            {details}
-          </Link>
-        )}
+      )}
+      <time className={styles.eventDate} dateTime={event.date} aria-label={formatEventDate(event.date)}>
+        <span>{formatEventDate(event.date, { month: "short" })}</span>
+        <strong>{formatEventDate(event.date, { day: "numeric" })}</strong>
+      </time>
+      <div className={styles.eventName}>
+        <h3>
+          {onOpen ? (
+            <button type="button" className={styles.eventLink} onClick={onOpen} aria-label={label}>
+              {event.title}
+            </button>
+          ) : (
+            <Link className={styles.eventLink} href={`/programming?event=${event.id}`} aria-label={label}>
+              {event.title}
+            </Link>
+          )}
+        </h3>
+        <p>{event.category}</p>
       </div>
-    </Card>
+      <div className={styles.eventMeta}>
+        <span><PhosphorIcon icon={clock} size={17} /> {event.time}</span>
+        <span><PhosphorIcon icon={mapPin} size={17} /> {event.location}</span>
+      </div>
+    </article>
   )
 }
 
@@ -71,17 +65,17 @@ export function ComingUp() {
   if (upcoming.length === 0) {
     return (
       <p className={styles.homeNote}>
-        No upcoming sample events. <Link href="/programming">Explore residence programming</Link>.
+        No upcoming sample events. <Link href="/programming">See the full calendar</Link>.
       </p>
     )
   }
 
   return (
     <>
-      <p className={styles.homeNote}>Sample events · Preview the residence calendar</p>
-      <div className={styles.eventGrid}>
+      <p className={styles.homeNote}>Sample schedule. Confirm dates with RRRA.</p>
+      <div className={styles.eventRows}>
         {upcoming.map((event) => (
-          <EventCard key={event.id} event={event} />
+          <EventCard key={event.id} event={event} layout="row" />
         ))}
       </div>
     </>

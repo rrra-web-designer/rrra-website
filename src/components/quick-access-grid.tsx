@@ -1,27 +1,37 @@
-import { ArrowUpRight, Bike, CalendarDays, HandHeart, ShoppingBasket, Trophy, UsersRound } from "lucide-react"
+import bicycle from "@iconify-icons/ph/bicycle"
+import calendar from "@iconify-icons/ph/calendar-dots"
+import pennant from "@iconify-icons/ph/flag-pennant"
+import lifebuoy from "@iconify-icons/ph/lifebuoy"
+import storefront from "@iconify-icons/ph/storefront"
+import people from "@iconify-icons/ph/users-three"
 import Link from "next/link"
+
+import { PhosphorIcon } from "@/components/phosphor-icon"
 import { bikeShare } from "@/data/rrra"
 import styles from "@/app/home.module.css"
 
 const links = [
-  { title: "Events", href: "/programming", icon: CalendarDays, color: "#FFD452" },
-  { title: "Services", href: "/services", icon: HandHeart, color: "#B4E7CB" },
-  { title: "Abstentions", href: "/abstentions", icon: ShoppingBasket, color: "#FFB7C9" },
-  { title: "Bike Share", href: bikeShare, icon: Bike, color: "#B1D9FF" },
-  { title: "House Games", href: "/houses", icon: Trophy, color: "#FFAA72" },
-  { title: "Get Involved", href: "#get-involved", icon: UsersRound, color: "#D4C1FF" },
+  { title: "Events", href: "/programming", icon: calendar },
+  { title: "Services", href: "/services", icon: lifebuoy },
+  { title: "Abstentions", href: "/abstentions", icon: storefront },
+  { title: "Bike Share", href: bikeShare, icon: bicycle },
+  { title: "House Games", href: "/houses", icon: pennant },
+  { title: "Get involved", href: "#get-involved", icon: people },
 ]
 
 export function QuickAccessGrid() {
   return (
     <nav className={`wrap ${styles.shortcuts}`} aria-label="Quick access">
-      {links.map(({ title, href, icon: Icon, color }) => (
-        <Link key={title} href={href} style={{ backgroundColor: color }}>
-          <Icon size={32} strokeWidth={2.1} aria-hidden />
-          <span>{title}</span>
-          <ArrowUpRight size={19} aria-hidden />
-        </Link>
-      ))}
+      <ul>
+        {links.map(({ title, href, icon }) => (
+          <li key={title}>
+            <Link href={href}>
+              <PhosphorIcon icon={icon} size={24} />
+              {title}
+            </Link>
+          </li>
+        ))}
+      </ul>
     </nav>
   )
 }
